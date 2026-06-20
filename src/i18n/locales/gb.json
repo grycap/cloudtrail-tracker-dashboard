@@ -10,10 +10,10 @@
   "menu": {
     "auth": "Auth",
     "dashboard": "Dashboard",
-    "searchByUser": "Search by user",
+    "searchByUser": "Search by User",
     "oteador": "Oteador",
-    "searchByCourse": "Search by course",
-    "searchByGroup": "Search by group",
+    "searchByCourse": "Search by Course",
+    "searchByGroup": "Search by Group",
     "login": "Login",
     "signup": "Signup",
     "recover-password": "Recover password",
@@ -35,7 +35,7 @@
     "reset": "Reset"
   },
   "searchByGroup": {
-    "title": "Search by group",
+    "title": "Search by Group",
     "usersInRange": "Users in range of",
     "averagePracticesResolved": "Average practices resolved",
     "user": "User:",
@@ -61,10 +61,12 @@
     "insightStuck": "%s has %d% of users stuck",
     "insightNotStarted": "%d user(s) have not started any practice",
     "learningBandTitle": "Group learning pace",
-    "learningBandSubtitle": "Median and interquartile range (P25-P75) of cumulative progress per student.",
+    "learningBandSubtitle": "Class progress range",
     "learningBandXAxis": "Date",
     "learningBandYAxis": "Average progress (%)",
     "generatingPdf": "Generating PDF",
-    "downloadPdf": "Download PDF"
+    "downloadPdf": "Download PDF",
+    "filteringNotStarted": "Filtering by: Students who have not started any practice",
+    "clearFilter": "Clear filter"
   }
 }

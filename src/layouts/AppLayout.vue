@@ -14,7 +14,6 @@
 
     <template #content>
       <div class="content-wrapper">
-        <!-- Botón hamburguesa en mobile (sidebar cerrado) -->
         <VaIcon
           v-if="isMobile && isSidebarMinimized"
           color="primary"
@@ -23,7 +22,6 @@
           class="mobile-menu-btn"
           @click="isSidebarMinimized = false"
         />
-        <!-- ProfileDropdown arriba a la derecha, se mueve con el scroll -->
         <div class="profile-top-right">
           <ProfileDropdown />
         </div>
@@ -108,7 +106,6 @@ onBeforeUnmount(() => {
 
 onBeforeRouteUpdate(() => {
   if (breakpoints.mdDown) {
-    // Collapse sidebar after route change for Mobile
     isSidebarMinimized.value = true
   }
 })
@@ -121,7 +118,6 @@ const onCloseSidebarButtonClick = () => {
 </script>
 
 <style lang="scss" scoped>
-// Prevent icon jump on animation
 .va-sidebar {
   width: unset ;
   min-width: unset ;

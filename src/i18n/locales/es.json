@@ -10,10 +10,10 @@
   "menu": {
     "auth": "Autenticación",
     "dashboard": "Tablero",
-    "searchByUser": "Buscar por usuario",
+    "searchByUser": "Buscar por Usuario",
     "oteador": "Oteador",
-    "searchByCourse": "Buscar por curso",
-    "searchByGroup": "Buscar por grupo",
+    "searchByCourse": "Buscar por Curso",
+    "searchByGroup": "Buscar por Grupo",
     "login": "Iniciar sesión",
     "preferences": "Preferencias",
     "login-singup": "Iniciar sesión/Registrarse"
@@ -33,7 +33,7 @@
     "reset": "Restablecer"
   },
   "searchByGroup": {
-    "title": "Buscar por grupo",
+    "title": "Buscar por Grupo",
     "usersInRange": "Usuarios en rango:",
     "averagePracticesResolved": "Promedio de practicas resueltas",
     "user": "Usuario:",
@@ -59,10 +59,12 @@
     "insightStuck": "%s tiene %d% de usuarios atascados",
     "insightNotStarted": "%d usuario(s) no han empezado ninguna práctica",
     "learningBandTitle": "Ritmo de aprendizaje del grupo",
-    "learningBandSubtitle": "Mediana y banda intercuartil (P25-P75) del progreso acumulado por estudiante.",
+    "learningBandSubtitle": "Rango de progeso de la clase",
     "learningBandXAxis": "Fecha",
     "learningBandYAxis": "Progreso medio (%)",
     "generatingPdf": "Generando PDF",
-    "downloadPdf": "Descargar PDF"
+    "downloadPdf": "Descargar PDF",
+    "filteringNotStarted": "Filtrando por: Alumnos sin empezar ninguna práctica",
+    "clearFilter": "Limpiar filtro"
   }
 }

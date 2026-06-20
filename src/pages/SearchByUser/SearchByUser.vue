@@ -30,7 +30,10 @@
             />
           </div>
           <div class="date-filter-fixed">
-            <DateFilter v-model="range" />
+            <DateFilter
+              v-model="range"
+              v-model:enabled="dateFilterEnabled"
+            />
           </div>
           <VaButton
             icon="search"
@@ -45,7 +48,7 @@
         <div class="charts-column mb-4">
           <VaCard>
             <VaCardTitle style="color: var(--va-chart-title)">
-              AWS services used in the last hour
+              Services used by {{ appliedUserName }}
             </VaCardTitle>
             <Chart
               :chart-data="awsStore.chartDataServices"
@@ -86,7 +89,7 @@
 <script setup lang="ts">
 import { VaButton, VaCard, VaCardTitle } from 'vuestic-ui'
 import { useAcademicYear } from '../../composables/useAcademicYear'
-import { ref, onMounted, computed, nextTick } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
 import { AtomSpinner } from 'epic-spinners'
 import InfoWidgets from '../../components/InfoWidgets.vue'
 import DateFilter from '../../components/DateFilter.vue'
@@ -115,20 +118,26 @@ const WIDGET_EVENT_MAP: Record<string, string> = {
 const authStore  = useAuthStore()
 const awsStore   = useAwsStore()
 const route      = useRoute()
-const { range }  = useAcademicYear()
+const { range, calculateRange } = useAcademicYear()
 const currentUser = authStore.username
 
 const user_name   = ref(currentUser)
+const appliedUserName = ref(currentUser)
 const display     = ref(true)
 const searchQuery = ref('')
 const eventsTable = ref<InstanceType<typeof Table> | null>(null)
+const dateFilterEnabled = ref(true)
 
-const getDateStrings = () => ({
-  startStr: dayjs(range.value.start).format('YYYY-MM-DDTHH:mm:ss'),
-  endStr:   dayjs(range.value.end).format('YYYY-MM-DDTHH:mm:ss'),
-})
+const getDateStrings = () => {
+  const activeRange = dateFilterEnabled.value ? range.value : calculateRange()
+  return {
+    startStr: dayjs(activeRange.start).format('YYYY-MM-DDTHH:mm:ss'),
+    endStr:   dayjs(activeRange.end).format('YYYY-MM-DDTHH:mm:ss'),
+  }
+}
 
 const search = () => {
+  appliedUserName.value = user_name.value || currentUser
   const { startStr, endStr } = getDateStrings()
   awsStore.fetchUserDashboardData(user_name.value || currentUser, startStr, endStr)
 }
@@ -154,6 +163,7 @@ const onWidgetsAreaClick = (event: MouseEvent) => {
 onMounted(async () => {
   const routeUser = Array.isArray(route.query.user) ? route.query.user[0] : route.query.user
   user_name.value = authStore.isProfessor && routeUser ? String(routeUser) : currentUser
+  appliedUserName.value = user_name.value
 
   const { startStr, endStr } = getDateStrings()
   awsStore.fetchUserDashboardData(user_name.value, startStr, endStr)

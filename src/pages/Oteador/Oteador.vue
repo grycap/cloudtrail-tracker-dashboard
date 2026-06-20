@@ -120,6 +120,10 @@ let refreshInProgress = false
 const linkColumnKey = computed(() => store.currentColumns[0]?.key ?? '')
 
 function onBarClick(label: string) {
+  if (store.chartXAxis === 'Number') {
+    display.value = false
+    return
+  }
   searchQuery.value = searchQuery.value === label ? '' : label
   display.value = false
 }
@@ -193,12 +197,13 @@ onUnmounted(() => {
 }
 
 .filter-field {
-  flex: 1 1 320px;
-  max-width: 430px;
+  flex: 0 0 calc(15% - 0.5rem);
+  min-width: 190px;
 }
 
 @media (max-width: 768px) {
   .filter-field {
+    flex: 1 1 100%;
     max-width: 100%;
   }
 }
