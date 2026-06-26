@@ -228,8 +228,7 @@ export const REFERDATA = {
       DeleteDatabase: 1,
       DeleteCrawler: 1,
       DeleteDeliveryStream: 1,
-      StartQueryExecution: 1,
-      StopSession: 1,
+      StartQueryExecution: 1,      
       CreateJob: 1,
       StartCrawler: 1,
       CreateDatabase: 1,
@@ -247,8 +246,7 @@ export const REFERDATA = {
       CreateEventBus: 1,
       CreateTable: 1,
       CreatePlaceIndex: 1,
-      CreateRouteCalculator: 1,
-      CreateChangeSet: 1,
+      CreateRouteCalculator: 1
     },
   },
   REFERDATA1: {
