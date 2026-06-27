@@ -43,7 +43,7 @@ const props = defineProps({
   },
   yAxis: {
     type: String,
-    default: 'User',
+    default: 'Student',
   },
 })
 

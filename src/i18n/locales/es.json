@@ -30,16 +30,16 @@
   "menu": {
     "auth": "Autenticación",
     "dashboard": "Tablero",
-    "searchByUser": "Buscar por Usuario",
+    "searchByUser": "Actividad del estudiante",
     "oteador": "Oteador",
-    "searchByCourse": "Buscar por Curso",
-    "searchByGroup": "Buscar por Grupo",
+    "searchByCourse": "Progreso del estudiante",
+    "searchByGroup": "Progreso del curso",
     "login": "Iniciar sesión",
     "preferences": "Preferencias",
     "login-singup": "Iniciar sesión/Registrarse",
-    "search-by-user": "Buscar por usuario",
-    "search-by-course": "Buscar por curso",
-    "search-by-group": "Buscar por grupo"
+    "search-by-user": "Actividad del estudiante",
+    "search-by-course": "Progreso del estudiante",
+    "search-by-group": "Progreso del curso"
   },
   "user": {
     "logout": "Cerrar sesión",
@@ -54,15 +54,15 @@
     "switchToLight": "Cambiar al modo claro"
   },
   "preferences": {
-    "open": "Abrir preferencias del usuario",
+    "open": "Abrir preferencias del estudiante",
     "language": "Idioma",
     "appearance": "Apariencia"
   },
   "common": {
     "username": "Nombre de usuario",
-    "user": "Usuario",
-    "users": "Usuarios",
-    "course": "Curso",
+    "user": "Estudiante",
+    "users": "Estudiantes",
+    "course": "Asignatura",
     "services": "Servicios",
     "event": "Evento",
     "timestamp": "Marca de tiempo",
@@ -87,8 +87,8 @@
   },
   "filters": {
     "dates": "Fechas",
-    "usernames": "Usuarios",
-    "searchUsers": "Buscar usuarios",
+    "usernames": "Estudiantes",
+    "searchUsers": "Buscar estudiantes",
     "noResults": "Sin resultados para «{query}»",
     "clearSelection": "Limpiar selección",
     "selectAll": "Seleccionar todos",
@@ -98,7 +98,7 @@
     "title": "Panel",
     "selectTimeRange": "Selecciona el intervalo de tiempo",
     "servicesUsed": "Servicios de AWS utilizados",
-    "usersUsedServices": "Usuarios que han utilizado servicios de AWS",
+    "usersUsedServices": "Estudiantes que han utilizado servicios de AWS",
     "lastHour": "Última hora",
     "lastSixHours": "Últimas seis horas",
     "lastDay": "Último día",
@@ -131,11 +131,11 @@
     "bucketName": "Nombre del bucket"
   },
   "searchByUser": {
-    "title": "Buscar por usuario",
+    "title": "Actividad del estudiante",
     "servicesUsedBy": "Servicios utilizados por {user}"
   },
   "searchByCourse": {
-    "title": "Buscar por curso",
+    "title": "Progreso del estudiante",
     "percentageByLab": "Porcentaje completado por práctica"
   },
   "oteador": {
@@ -149,32 +149,32 @@
     "reset": "Restablecer"
   },
   "searchByGroup": {
-    "title": "Buscar por Grupo",
-    "usersInRange": "Usuarios en rango:",
+    "title": "Progreso del curso",
+    "usersInRange": "Estudiantes en rango:",
     "averageLabsResolved": "Promedio de prácticas resueltas",
     "averageCompletedLabs": "Porcentaje medio de prácticas completadas",
-    "user": "Usuario:",
+    "user": "Estudiante:",
     "grade": "Nota:",
-    "heatmapTitle": "Heatmap de Progreso por Usuario",
+    "heatmapTitle": "Mapa de calor del progreso por estudiante",
     "details": "Detalles",
     "noDataCompleted": "✅ Sin datos de completado",
     "noDataNotStarted": "⚠️ Sin datos de no iniciados",
     "noDataStuck": "🔍 Sin datos de atascados",
     "completedCard": "{subject} completada por {percent} estudiantes",
-    "notStartedCard": "{count} usuarios no han empezado todavia",
-    "stuckCard": "{subject} {count} usuarios atascados",
+    "notStartedCard": "{count} estudiantes no han empezado todavía",
+    "stuckCard": "{subject} {count} estudiantes atascados",
     "goodProgress": "✅ Buen progreso",
     "needsAttention": "🚨 Necesita atencion",
     "reviewNeeded": "⚠️ Revisar",
     "labColumn": "Práctica",
-    "userColumn": "Usuario",
+    "userColumn": "Estudiante",
     "stateColumn": "Estado",
     "timestampColumn": "Marca de tiempo",
     "eventColumn": "Evento",
     "missingEventsColumn": "Número de eventos faltantes",
-    "insightCompleted": "%s completada por %d% de usuarios",
-    "insightStuck": "%s tiene %d% de usuarios atascados",
-    "insightNotStarted": "%d usuario(s) no han empezado ninguna práctica",
+    "insightCompleted": "%s completada por %d% de estudiantes",
+    "insightStuck": "%s tiene %d% de estudiantes atascados",
+    "insightNotStarted": "%d estudiante(s) no han empezado ninguna práctica",
     "learningBandTitle": "Ritmo de aprendizaje del grupo",
     "learningBandSubtitle": "Rango de progeso de la clase",
     "learningBandXAxis": "Fecha",
@@ -183,5 +183,15 @@
     "downloadPdf": "Descargar PDF",
     "filteringNotStarted": "Filtrando por: Alumnos sin empezar ninguna práctica",
     "clearFilter": "Limpiar filtro"
+  },
+  "pdf": {
+    "courseReportTitle": "Informe de progreso por asignatura",
+    "studentReportTitle": "Informe de progreso del estudiante",
+    "grade": "Nota",
+    "progressByLab": "Progreso por práctica",
+    "timeProgression": "Evolución temporal",
+    "unknownStudent": "Estudiante desconocido",
+    "chartFileSuffix": "grafico",
+    "reportFileSuffix": "informe"
   }
 }
