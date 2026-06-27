@@ -4,7 +4,7 @@ export interface StudentProgress {
   studentName: string
   subject: string
   progress: number
-  completedPractices: number
-  totalPractices: number
+  completedLabs: number
+  totalLabs: number
   events: AwsEvent[]
 }

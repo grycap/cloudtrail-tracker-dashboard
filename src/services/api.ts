@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios'
 import { fetchAuthSession } from 'aws-amplify/auth'
 import { API_CONFIG } from './config'
 import router from '../router'
@@ -11,7 +11,7 @@ const oteadorClient = axios.create({
   baseURL: API_CONFIG.OTEADOR,
 })
 
-const addAuthHeader = async (config: any) => {
+const addAuthHeader = async (config: InternalAxiosRequestConfig) => {
   const session = await fetchAuthSession()
   const token = session.tokens?.idToken?.toString()
 
@@ -21,8 +21,8 @@ const addAuthHeader = async (config: any) => {
   return config
 }
 
-const handleAuthError = async (error: any) => {
-  const status = error?.response?.status
+const handleAuthError = async (error: AxiosError) => {
+  const status = error.response?.status
 
   if (status === 401) {
     const authStore = useAuthStore()
@@ -35,7 +35,7 @@ const handleAuthError = async (error: any) => {
 
   return Promise.reject(error)
 }
-// Interceptor para inyectar el token automáticamente
+// Inject the authentication token into every API request.
 apiClient.interceptors.request.use(addAuthHeader)
 oteadorClient.interceptors.request.use(addAuthHeader)
 apiClient.interceptors.response.use((response) => response, handleAuthError)
