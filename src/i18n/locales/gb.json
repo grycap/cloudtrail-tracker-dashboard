@@ -2,6 +2,8 @@
   "auth": {
     "email": "Email",
     "login": "Login",
+    "welcomeBack": "Welcome back",
+    "loginHelp": "Sign in to continue to your learning dashboard.",
     "password": "Password",
     "recover_password": "Recover password",
     "reset_password": "Reset password",
@@ -25,6 +27,13 @@
     "confirmationCode": "Confirmation code",
     "confirmPasswordReset": "Confirm password reset",
     "passwordResetSuccess": "Password reset successfully"
+  },
+  "landing": {
+    "kicker": "AWS learning analytics",
+    "title": "Turn cloud activity into learning progress.",
+    "description": "Explore student activity, lab milestones, and course insights from one focused dashboard.",
+    "imageAlt": "CloudTrail-Tracker dashboard across multiple devices",
+    "secureAccess": "Secure access to your learning dashboard"
   },
   "menu": {
     "auth": "Auth",
