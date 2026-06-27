@@ -3,11 +3,7 @@
     v-if="store.loadingInitial"
     class="loading-overlay"
   >
-    <AtomSpinner
-      :animation-duration="1000"
-      :size="60"
-      color="var(--va-primary)"
-    />
+    <LoadingSpinner />
   </div>
 
   <div
@@ -21,7 +17,11 @@
       class="widgets-click-wrapper"
       @click.capture="onWidgetsAreaClick"
     >
-      <InfoWidgets source="oteador" />
+      <InfoWidgets
+        source="oteador"
+        :metrics="store.globalMetrics"
+        :prices="store.prices"
+      />
     </div>
 
     <VaCard class="page-card mt-4">
@@ -104,11 +104,11 @@
 <script setup lang="ts">
 import { useOteadorStore, SERVICE_OPTIONS } from '../../stores/oteador'
 import InfoWidgets from '../../components/InfoWidgets.vue'
+import LoadingSpinner from '../../components/LoadingSpinner.vue'
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { VaButton } from 'vuestic-ui'
 import Chart from '../../components/Chart.vue'
 import Table from '../../components/Table.vue'
-import { AtomSpinner } from 'epic-spinners'
 
 const store = useOteadorStore()
 const searchQuery = ref('')

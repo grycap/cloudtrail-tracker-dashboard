@@ -40,68 +40,66 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
-import { useAwsStore } from '../stores/aws'
-import { useOteadorStore } from '../stores/oteador'
 
-const props = defineProps({
-  source: {
-    type: String,
-    default: 'aws',
-    pointer: 'aws',
-    validator: (value) => ['aws', 'oteador'].includes(value),
-  },
+type MetricValues = Record<string, number>
+type PriceValues = Record<string, number | null>
 
+const props = withDefaults(defineProps<{
+  source?: 'aws' | 'oteador'
+  metrics: MetricValues
+  prices?: PriceValues
+}>(), {
+  source: 'aws',
+  prices: () => ({}),
 })
 
-const awsStore = useAwsStore()
-const oteadorStore = useOteadorStore()
+const oteadorLabels: Record<string, string> = {
+  ec2: 'EC2 running',
+  rds: 'RDS running',
+  autoscaling: 'Auto Scaling Groups',
+  elb: 'ELB',
+  elasticIP: 'Unattached Elastic IP',
+  lambda: 'Lambda functions',
+}
 
 const displayData = computed(() => {
   if (props.source === 'oteador') {
-    const metrics = oteadorStore.globalMetrics;
-    const prices = oteadorStore.prices; 
-    return Object.keys(metrics).map((storeKey) => {
-      const labelMap = {
-        ec2: 'EC2 running',
-        rds: 'RDS running',
-        autoscaling: 'Auto Scaling Groups',
-        elb: 'ELB',
-        elasticIP: 'Unattached Elastic IP',
-        lambda: 'Lambda functions',
-      }
-      const label = labelMap[storeKey] ?? storeKey;
+    return Object.keys(props.metrics).map((storeKey) => {
+      const label = oteadorLabels[storeKey] ?? storeKey
+      const price = props.prices[storeKey]
       return {
         storeKey,
         label,
         displayLabel: label,
-        value: Number(metrics[storeKey] ?? 0), // Ensure a numeric value.
-        price: (prices[storeKey] != null && !isNaN(Number(prices[storeKey]))) ? Number(prices[storeKey]) : null,
-      };
-    });
+        value: Number(props.metrics[storeKey] ?? 0),
+        price: price != null && !Number.isNaN(Number(price)) ? Number(price) : null,
+      }
+    })
   }
 
-  return Object.entries(awsStore.metrics).map(([key, val]) => ({
+  return Object.entries(props.metrics).map(([key, value]) => ({
     storeKey: key,
     label: key,
     displayLabel: key,
-    value: val,
+    value,
     price: null,
-  }));
-});
+  }))
+})
 
 const metricItems = computed(() =>
-  displayData.value.map(item => ({
-    key:      item.label,     
-    storeKey: item.storeKey,  
-    value:    Number(item.value ?? 0),
-    price:    item.price,
-  }))
-);
+  displayData.value.map((item) => ({
+    key: item.label,
+    storeKey: item.storeKey,
+    displayLabel: item.displayLabel,
+    value: Number(item.value ?? 0),
+    price: item.price,
+  })),
+)
 
-const getServiceIcon = (serviceKey) => {
-  const iconMap = {
+const getServiceIcon = (serviceKey: string) => {
+  const iconMap: Record<string, string> = {
     ec2: 'material-icons-monitor',
     rds: 'material-icons-storage',
     autoscaling: 'material-icons-unfold_more',

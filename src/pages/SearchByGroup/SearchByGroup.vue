@@ -16,11 +16,7 @@
       v-if="awsStore.loading"
       class="loading-overlay"
     >
-      <AtomSpinner
-        :animation-duration="1000"
-        :size="60"
-        color="var(--va-primary)"
-      />
+      <LoadingSpinner />
     </div>
 
     <div
@@ -237,7 +233,7 @@ import { useColors } from 'vuestic-ui'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import dayjs from 'dayjs'
-import { AtomSpinner } from 'epic-spinners'
+import LoadingSpinner from '../../components/LoadingSpinner.vue'
 import { useAcademicYear } from '../../composables/useAcademicYear'
 import { useMissingEvents } from '../../composables/useMissingEvents'
 import { courseSubjectsMap, courseOptions } from '../../data/courseSubjectsMap'
@@ -257,7 +253,6 @@ import {
   buildSingleStudentFinalGrade,
   formatLabRows,
 } from './SearchByGroup.utils'
-import { downloadStudentProgressReports } from './SearchByGroup.pdf'
 type MiniStat = {
   id: string
   hasDonut: boolean
@@ -526,6 +521,7 @@ const handlePdfExport = async () => {
 
   isExportingPdf.value = true
   try {
+    const { downloadStudentProgressReports } = await import('./SearchByGroup.pdf')
     await downloadStudentProgressReports(
       awsStore.studentProgressData,
       selectedCourseLabel.value,
