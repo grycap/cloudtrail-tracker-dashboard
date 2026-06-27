@@ -51,11 +51,7 @@
       v-if="awsStore.loading"
       class="loading-overlay"
     >
-      <AtomSpinner
-        :animation-duration="1000"
-        :size="60"
-        color="var(--va-primary)"
-      />
+      <LoadingSpinner />
     </div>
 
     <div
@@ -126,7 +122,7 @@
 <script setup lang="ts">
 import { useAcademicYear } from '../../composables/useAcademicYear'
 import { useMissingEvents } from '../../composables/useMissingEvents'
-import { AtomSpinner } from 'epic-spinners'
+import LoadingSpinner from '../../components/LoadingSpinner.vue'
 import { courseSubjectsMap, courseOptions } from '../../data/courseSubjectsMap'
 import UserSearchSelector from '../../components/UserSearchSelector.vue'
 import DateFilter from '../../components/DateFilter.vue'
@@ -140,7 +136,6 @@ import Table from '../../components/Table.vue'
 import dayjs from 'dayjs'
 import { REFERDATA } from '../../data/evenprac'
 import { buildSingleStudentFinalGrade } from '../SearchByGroup/SearchByGroup.utils'
-import { downloadCourseChartReport } from './SearchByCourse.pdf'
 
 type ReferenceDataSet = Record<string, Record<string, number>>
 
@@ -259,6 +254,7 @@ const handlePdfExport = async () => {
 
   isExportingPdf.value = true
   try {
+    const { downloadCourseChartReport } = await import('./SearchByCourse.pdf')
     await downloadCourseChartReport({
       canvas,
       courseLabel: selectedCourseLabel.value,

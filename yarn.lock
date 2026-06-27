@@ -4760,15 +4760,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"epic-spinners@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "epic-spinners@npm:2.0.0"
-  peerDependencies:
-    vue: ^3.2.0
-  checksum: 10c0/2cb542a0dc58ac078b6e12fcf11bf669032b87bc11d67213fad2a409d88744916fe41302a570e1d90595a658c1f3de7077fa2e2efca0ce7c53d7291dfe0d7d14
-  languageName: node
-  linkType: hard
-
 "es-define-property@npm:^1.0.0, es-define-property@npm:^1.0.1":
   version: 1.0.1
   resolution: "es-define-property@npm:1.0.1"
@@ -8646,7 +8637,6 @@ __metadata:
     chartjs-chart-matrix: "npm:^3.0.0"
     chartjs-plugin-datalabels: "npm:^2.2.0"
     dayjs: "npm:^1.11.20"
-    epic-spinners: "npm:^2.0.0"
     eslint: "npm:^9.39.4"
     eslint-plugin-vue: "npm:^9.33.0"
     file-saver: "npm:^2.0.5"

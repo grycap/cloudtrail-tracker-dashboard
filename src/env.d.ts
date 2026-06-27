@@ -9,13 +9,3 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv
 }
-
-declare module 'epic-spinners' {
-  import type { DefineComponent } from 'vue'
-
-  export const AtomSpinner: DefineComponent<{
-    animationDuration?: number
-    size?: number
-    color?: string
-  }>
-}

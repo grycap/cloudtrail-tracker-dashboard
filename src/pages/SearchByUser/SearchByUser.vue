@@ -3,11 +3,7 @@
     v-if="awsStore.loading"
     class="loading-overlay"
   >
-    <AtomSpinner
-      :animation-duration="1000"
-      :size="60"
-      color="var(--va-primary)"
-    />
+    <LoadingSpinner />
   </div>
   <template v-else>
     <div class="page-shell">
@@ -18,7 +14,7 @@
         class="p-4 widgets-card mb-4"
         @click.capture="onWidgetsAreaClick"
       >
-        <InfoWidgets />
+        <InfoWidgets :metrics="awsStore.metrics" />
       </div>
 
       <VaCard class="page-card p-2 sm:p-4 overflow-visible">
@@ -90,8 +86,8 @@
 import { VaButton, VaCard, VaCardTitle } from 'vuestic-ui'
 import { useAcademicYear } from '../../composables/useAcademicYear'
 import { ref, onMounted, nextTick } from 'vue'
-import { AtomSpinner } from 'epic-spinners'
 import InfoWidgets from '../../components/InfoWidgets.vue'
+import LoadingSpinner from '../../components/LoadingSpinner.vue'
 import DateFilter from '../../components/DateFilter.vue'
 import UserSearchSelector from '../../components/UserSearchSelector.vue'
 import { useAuthStore } from '../../stores/auth'
