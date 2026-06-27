@@ -61,9 +61,15 @@
     >
       <VaCard class="page-card p-2 sm:p-4 overflow-visible">
         <VaCard class="content-card">
-          <h2 class="section-title">
-            {{ t('searchByCourse.percentageByLab') }}
-          </h2>
+          <div class="course-chart-header">
+            <h2 class="section-title">
+              {{ t('searchByCourse.percentageByLab') }}
+            </h2>
+            <div class="course-grade-summary">
+              <span class="course-grade-label">{{ t('common.grade') }}</span>
+              <strong>{{ studentFinalGradeLabel }}</strong>
+            </div>
+          </div>
           <Chart
             ref="labChartRef"
             :chart-data="labCompletionChart"
@@ -79,23 +85,30 @@
               class="details-button"
               @click="display = !display"
             >
-              {{ t('common.details') }}
+              <VaIcon
+                :name="display ? 'mso-expand_more' : 'mso-expand_less'"
+                size="18px"
+                aria-hidden="true"
+              />
+              {{ display ? t('searchByCourse.showDetails') : t('searchByCourse.hideDetails') }}
             </VaButton>
 
             <VaButton
               color="buttonColor"
-              class="details-button"
+              preset="secondary"
+              class="download-pdf-button"
               :loading="isExportingPdf"
               :disabled="!hasSearched || !hasChartData || isExportingPdf"
               @click="handlePdfExport"
             >
-              {{ t('common.downloadPdf') }}
+              <VaIcon
+                v-if="!isExportingPdf"
+                name="mso-download"
+                size="18px"
+                aria-hidden="true"
+              />
+              {{ isExportingPdf ? t('searchByCourse.generatingPdf') : t('searchByCourse.downloadReport') }}
             </VaButton>
-
-            <div class="course-grade-summary">
-              <span class="course-grade-label">{{ t('common.grade') }}</span>
-              <strong>{{ studentFinalGradeLabel }}</strong>
-            </div>
           </div>
 
           <Transition

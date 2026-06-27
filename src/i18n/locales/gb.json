@@ -147,7 +147,11 @@
   },
   "searchByCourse": {
     "title": "Student progress",
-    "percentageByLab": "Percentage completed by lab"
+    "percentageByLab": "Percentage completed by lab",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
+    "generatingPdf": "Generating PDF",
+    "downloadReport": "Download Report"
   },
   "oteador": {
     "selectService": "Select service",
@@ -192,6 +196,9 @@
     "learningBandYAxis": "Average progress (%)",
     "generatingPdf": "Generating PDF",
     "downloadPdf": "Download PDF",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
+    "downloadReport": "Download Report",
     "filteringNotStarted": "Filtering by: Students who have not started any lab",
     "clearFilter": "Clear filter"
   },

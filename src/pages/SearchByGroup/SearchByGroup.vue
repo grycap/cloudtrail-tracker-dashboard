@@ -169,23 +169,37 @@
               />
             </div>
 
-            <VaButton
-              color="buttonColor"
-              class="mb-4 ml-6 details-button"
-              @click="display = !display"
-            >
-              {{ t('searchByGroup.details') }}
-            </VaButton>
+            <div class="group-results-actions">
+              <VaButton
+                color="buttonColor"
+                class="details-button"
+                @click="display = !display"
+              >
+                <VaIcon
+                  :name="display ? 'mso-expand_more' : 'mso-expand_less'"
+                  size="18px"
+                  aria-hidden="true"
+                />
+                {{ display ? t('searchByGroup.showDetails') : t('searchByGroup.hideDetails') }}
+              </VaButton>
 
-            <VaButton
-              color="buttonColor"
-              class="mb-4 ml-3"
-              :loading="isExportingPdf"
-              :disabled="!hasResults || awsStore.loading || isExportingPdf"
-              @click="handlePdfExport"
-            >
-              {{ isExportingPdf ? t('searchByGroup.generatingPdf') : t('searchByGroup.downloadPdf') }}
-            </VaButton>
+              <VaButton
+                color="buttonColor"
+                preset="secondary"
+                class="download-report-button"
+                :loading="isExportingPdf"
+                :disabled="!hasResults || awsStore.loading || isExportingPdf"
+                @click="handlePdfExport"
+              >
+                <VaIcon
+                  v-if="!isExportingPdf"
+                  name="mso-download"
+                  size="18px"
+                  aria-hidden="true"
+                />
+                {{ isExportingPdf ? t('searchByGroup.generatingPdf') : t('searchByGroup.downloadReport') }}
+              </VaButton>
+            </div>
 
             <Transition
               name="expand"

@@ -145,7 +145,11 @@
   },
   "searchByCourse": {
     "title": "Progreso del estudiante",
-    "percentageByLab": "Porcentaje completado por práctica"
+    "percentageByLab": "Porcentaje completado por práctica",
+    "showDetails": "Mostrar detalles",
+    "hideDetails": "Ocultar detalles",
+    "generatingPdf": "Generando PDF",
+    "downloadReport": "Descargar informe"
   },
   "oteador": {
     "selectService": "Selecciona un servicio",
@@ -190,6 +194,9 @@
     "learningBandYAxis": "Progreso medio (%)",
     "generatingPdf": "Generando PDF",
     "downloadPdf": "Descargar PDF",
+    "showDetails": "Mostrar detalles",
+    "hideDetails": "Ocultar detalles",
+    "downloadReport": "Descargar informe",
     "filteringNotStarted": "Filtrando por: Alumnos sin empezar ninguna práctica",
     "clearFilter": "Limpiar filtro"
   },
