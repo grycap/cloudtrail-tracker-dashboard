@@ -26,7 +26,14 @@
   },
   "buttonSelect": {
     "dark": "Oscuro",
-    "light": "Claro"
+    "light": "Claro",
+    "switchToDark": "Cambiar al modo oscuro",
+    "switchToLight": "Cambiar al modo claro"
+  },
+  "preferences": {
+    "open": "Abrir preferencias del usuario",
+    "language": "Idioma",
+    "appearance": "Apariencia"
   },
   "vuestic": {
     "toggleDropdown": "alternar menú desplegable",

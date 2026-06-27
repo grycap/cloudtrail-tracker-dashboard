@@ -28,7 +28,14 @@
   },
   "buttonSelect": {
     "dark": "Dark",
-    "light": "Light"
+    "light": "Light",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  },
+  "preferences": {
+    "open": "Open user preferences",
+    "language": "Language",
+    "appearance": "Appearance"
   },
   "vuestic": {
     "toggleDropdown": "toggle dropdown",
