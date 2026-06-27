@@ -1,15 +1,16 @@
 <template>
   <VaForm
     ref="form"
+    class="login-form"
     @submit.prevent="submit"
   >
-    <h1 class="font-semibold text-4xl mb-4">
-      {{ t('auth.login') }}
-    </h1>
+    <span class="login-kicker">{{ t('auth.welcomeBack') }}</span>
+    <h1>{{ t('auth.login') }}</h1>
+    <p class="login-intro">{{ t('auth.loginHelp') }}</p>
     <VaInput
       v-model="formData.username"
       :rules="[validators.required]"
-      class="mb-4"
+      class="login-input"
       :label="t('common.username')"
       type="username"
       background="textInput"
@@ -23,7 +24,7 @@
         v-model="formData.password"
         :rules="[validators.required]"
         :type="isPasswordVisible.value ? 'text' : 'password'"
-        class="mb-4"
+        class="login-input"
         :label="t('auth.password')"
         background="textInput"
         @keydown.enter="submit"
@@ -39,23 +40,17 @@
       </VaInput>
     </VaValue>
 
-    <div class="auth-layout__options flex flex-col sm:flex-row items-start sm:items-center justify-between">
+    <div class="login-options">
       <VaCheckbox
         v-model="formData.keepLoggedIn"
-        class="mb-2 sm:mb-0"
         :label="t('auth.keepSignedIn')"
       />
-      <RouterLink
-        :to="{ name: 'recover-password' }"
-        class="mt-2 sm:mt-0 sm:ml-1 font-semibold text-primary"
-      >
-        {{ t('auth.forgotPassword') }}
-      </RouterLink>
     </div>
 
-    <div class="flex justify-center mt-4">
+    <div class="login-action">
       <VaButton
-        class="w-full"
+        class="login-button"
+        size="large"
         @click="submit"
       >
         {{ t('auth.login') }}
@@ -99,12 +94,67 @@ const submit = async () => {
 }
 </script>
 <style scoped>
+.login-form h1 {
+  margin: 0;
+  color: #13251f;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  font-weight: 780;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
+
+.login-kicker {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: #258361;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.login-intro {
+  margin: 0.8rem 0 2rem;
+  color: #70817c;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.login-input {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.login-options {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  margin-top: 0.15rem;
+}
+
+.login-action {
+  margin-top: 1.5rem;
+}
+
+.login-button {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 26px rgba(53, 186, 138, 0.22);
+}
+
+:deep(.va-input-wrapper__field) {
+  min-height: 3.15rem;
+  border-radius: 0.75rem;
+  border-color: rgba(18, 72, 55, 0.1);
+}
+
 :deep(.va-input-wrapper__field:has(input:-webkit-autofill)) {
-  background-color:var(--va-text-input)  !important;
+  background-color: var(--va-text-input) !important;
 }
 
 :deep(.va-input-wrapper__field input:-webkit-autofill) {
-  -webkit-box-shadow: 0 0 0px 1000px var(--va-text-input)  inset;
+  -webkit-box-shadow: 0 0 0 1000px var(--va-text-input) inset;
   transition: background-color 5000s ease-in-out 0s;
 }
 </style>

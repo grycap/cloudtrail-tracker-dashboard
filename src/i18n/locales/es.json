@@ -2,12 +2,13 @@
   "auth": {
     "email": "Email",
     "login": "Iniciar sesión",
+    "welcomeBack": "Te damos la bienvenida",
+    "loginHelp": "Inicia sesión para acceder a tu panel de aprendizaje.",
     "password": "Contraseña",
     "recover_password": "Recuperar contraseña",
     "reset_password": "Restablecer contraseña",
     "change-password": "Cambiar contraseña",
     "keepSignedIn": "Mantener mi sesión iniciada en este dispositivo",
-    "forgotPassword": "¿Has olvidado la contraseña?",
     "loginError": "Error al iniciar sesión: {error}",
     "passwordReset": "Restablecer contraseña",
     "passwordResetHelp": "Introduce tu nombre de usuario y te enviaremos un código para restablecer la contraseña.",
@@ -26,6 +27,13 @@
     "confirmationCode": "Código de confirmación",
     "confirmPasswordReset": "Confirmar nueva contraseña",
     "passwordResetSuccess": "Contraseña restablecida correctamente"
+  },
+  "landing": {
+    "kicker": "Analítica de aprendizaje en AWS",
+    "title": "Convierte la actividad cloud en progreso de aprendizaje.",
+    "description": "Explora la actividad del alumnado, los hitos de las prácticas y la evolución del curso desde un único panel.",
+    "imageAlt": "Panel de CloudTrail-Tracker en varios dispositivos",
+    "secureAccess": "Acceso seguro a tu panel de aprendizaje"
   },
   "menu": {
     "auth": "Autenticación",
