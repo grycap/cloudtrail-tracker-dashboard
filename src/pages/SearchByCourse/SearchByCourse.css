@@ -61,19 +61,47 @@
   margin: 0 1.5rem 1rem;
 }
 
+.course-results-actions :deep(.va-button__content) {
+  gap: 0.4rem;
+}
+
+.download-pdf-button {
+  min-width: 150px;
+}
+
+.course-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 1.5rem;
+}
+
+.course-chart-header .section-title {
+  margin-inline: 0;
+}
+
 .course-grade-summary {
   display: flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  padding: 0.55rem 0.8rem;
-  border-radius: 8px;
-  border: 1px solid var(--va-background-border);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--va-success) 12%, transparent);
+  color: var(--va-plain-text);
+}
+
+.course-grade-summary strong {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .course-grade-label {
-  color: var(--va-text-secondary);
+  color: var(--va-success);
   font-size: 0.72rem;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 
@@ -83,8 +111,32 @@
   }
 
   .course-results-actions {
-    align-items: flex-start;
-    flex-direction: column;
     margin-inline: 0.75rem;
+  }
+
+  .course-results-actions > * {
+    flex: 1;
+  }
+
+  .course-grade-summary {
+    justify-content: space-between;
+  }
+
+  .course-chart-header {
+    margin-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .course-chart-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-results-actions {
+    align-items: stretch;
+    flex-direction: column;
   }
 }

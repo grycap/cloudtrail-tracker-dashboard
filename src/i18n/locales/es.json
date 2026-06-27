@@ -91,7 +91,8 @@
   },
   "table": {
     "show": "Mostrar",
-    "entries": "entradas"
+    "entries": "entradas",
+    "all": "Todas"
   },
   "filters": {
     "dates": "Fechas",
@@ -144,7 +145,11 @@
   },
   "searchByCourse": {
     "title": "Progreso del estudiante",
-    "percentageByLab": "Porcentaje completado por práctica"
+    "percentageByLab": "Porcentaje completado por práctica",
+    "showDetails": "Mostrar detalles",
+    "hideDetails": "Ocultar detalles",
+    "generatingPdf": "Generando PDF",
+    "downloadReport": "Descargar informe"
   },
   "oteador": {
     "selectService": "Selecciona un servicio",
@@ -189,6 +194,9 @@
     "learningBandYAxis": "Progreso medio (%)",
     "generatingPdf": "Generando PDF",
     "downloadPdf": "Descargar PDF",
+    "showDetails": "Mostrar detalles",
+    "hideDetails": "Ocultar detalles",
+    "downloadReport": "Descargar Informe(s)",
     "filteringNotStarted": "Filtrando por: Alumnos sin empezar ninguna práctica",
     "clearFilter": "Limpiar filtro"
   },
@@ -197,6 +205,14 @@
     "studentReportTitle": "Informe de progreso del estudiante",
     "grade": "Nota",
     "progressByLab": "Progreso por práctica",
+    "subject": "Asignatura",
+    "dateRange": "Rango de fechas",
+    "generatedAt": "Informe generado",
+    "studentId": "Identificador del estudiante",
+    "missingEvents": "Eventos faltantes para completar las prácticas",
+    "missingCount": "Faltantes",
+    "noMissingEvents": "No faltan eventos. Se han completado todos los requisitos de las prácticas.",
+    "page": "Página",
     "timeProgression": "Evolución temporal",
     "unknownStudent": "Estudiante desconocido",
     "chartFileSuffix": "grafico",

@@ -61,9 +61,15 @@
     >
       <VaCard class="page-card p-2 sm:p-4 overflow-visible">
         <VaCard class="content-card">
-          <h2 class="section-title">
-            {{ t('searchByCourse.percentageByLab') }}
-          </h2>
+          <div class="course-chart-header">
+            <h2 class="section-title">
+              {{ t('searchByCourse.percentageByLab') }}
+            </h2>
+            <div class="course-grade-summary">
+              <span class="course-grade-label">{{ t('common.grade') }}</span>
+              <strong>{{ studentFinalGradeLabel }}</strong>
+            </div>
+          </div>
           <Chart
             ref="labChartRef"
             :chart-data="labCompletionChart"
@@ -79,23 +85,30 @@
               class="details-button"
               @click="display = !display"
             >
-              {{ t('common.details') }}
+              <VaIcon
+                :name="display ? 'mso-expand_more' : 'mso-expand_less'"
+                size="18px"
+                aria-hidden="true"
+              />
+              {{ display ? t('searchByCourse.showDetails') : t('searchByCourse.hideDetails') }}
             </VaButton>
 
             <VaButton
               color="buttonColor"
-              class="details-button"
+              preset="secondary"
+              class="download-pdf-button"
               :loading="isExportingPdf"
               :disabled="!hasSearched || !hasChartData || isExportingPdf"
               @click="handlePdfExport"
             >
-              {{ t('common.downloadPdf') }}
+              <VaIcon
+                v-if="!isExportingPdf"
+                name="mso-download"
+                size="18px"
+                aria-hidden="true"
+              />
+              {{ isExportingPdf ? t('searchByCourse.generatingPdf') : t('searchByCourse.downloadReport') }}
             </VaButton>
-
-            <div class="course-grade-summary">
-              <span class="course-grade-label">{{ t('common.grade') }}</span>
-              <strong>{{ studentFinalGradeLabel }}</strong>
-            </div>
           </div>
 
           <Transition
@@ -159,6 +172,7 @@ const searchQuery = ref('')
 const tableContainerRef = ref<HTMLElement | null>(null)
 const labChartRef = ref<InstanceType<typeof Chart> | null>(null)
 const isExportingPdf = ref(false)
+const searchedDateRange = ref({ start: '', end: '' })
 
 const courseSubjects = computed(() =>
   Array.from(new Set(courseSubjectsMap[selectedCourseLabel.value] || []))
@@ -262,11 +276,25 @@ const handlePdfExport = async () => {
       canvas,
       courseLabel: selectedCourseLabel.value,
       studentName: user_name.value,
+      dateRangeLabel: `${dayjs(searchedDateRange.value.start).format('DD/MM/YYYY')} - ${dayjs(searchedDateRange.value.end).format('DD/MM/YYYY')}`,
+      generatedAtLabel: dayjs().format('DD/MM/YYYY HH:mm'),
       gradeLabel: studentFinalGradeLabel.value,
+      missingEvents: missingEventsRows.value,
       translations: {
         title: t('pdf.courseReportTitle'),
+        subject: t('pdf.subject'),
+        dateRange: t('pdf.dateRange'),
+        generatedAt: t('pdf.generatedAt'),
+        studentId: t('pdf.studentId'),
         grade: t('common.grade'),
-        fileSuffix: t('pdf.chartFileSuffix'),
+        progressByLab: t('pdf.progressByLab'),
+        missingEvents: t('pdf.missingEvents'),
+        lab: t('common.lab'),
+        event: t('common.event'),
+        missingCount: t('pdf.missingCount'),
+        noMissingEvents: t('pdf.noMissingEvents'),
+        page: t('pdf.page'),
+        fileSuffix: t('pdf.reportFileSuffix'),
       },
     })
   } catch (error) {
@@ -287,6 +315,7 @@ const performSearch = async () => {
   const startDate = dayjs(activeRange?.start ?? defaultRange.start).format('YYYY-MM-DD')
   const endDate   = dayjs(activeRange?.end   ?? defaultRange.end).format('YYYY-MM-DD')
   const subjects  = Array.from(new Set(courseSubjectsMap[selectedCourse.value] || []))
+  searchedDateRange.value = { start: startDate, end: endDate }
 
   await awsStore.fetchStudentProgressForUsers([user_name.value], subjects, startDate, endDate)
 }

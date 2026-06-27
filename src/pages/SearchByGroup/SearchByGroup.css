@@ -116,6 +116,22 @@ background: linear-gradient(90deg, #3D5A4C 0%, #7FA88C 43%);
   margin-top: 0.75rem;
 }
 
+.group-results-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 1.5rem 1rem;
+}
+
+.group-results-actions :deep(.va-button__content) {
+  gap: 0.4rem;
+}
+
+.download-report-button {
+  min-width: 150px;
+}
+
 .learning-band-subtitle {
   margin: -0.4rem 0 0.8rem;
   margin-left: 2rem;
@@ -148,4 +164,20 @@ background: linear-gradient(90deg, #3D5A4C 0%, #7FA88C 43%);
   .learning-band-subtitle { margin-left: 0.75rem; font-size: 0.84rem; }
 }
 
+@media (max-width: 768px) {
+  .group-results-actions {
+    margin-inline: 0.75rem;
+  }
+
+  .group-results-actions > * {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .group-results-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
 

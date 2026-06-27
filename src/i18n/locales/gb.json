@@ -93,7 +93,8 @@
   },
   "table": {
     "show": "Show",
-    "entries": "entries"
+    "entries": "entries",
+    "all": "All"
   },
   "filters": {
     "dates": "Dates",
@@ -146,7 +147,11 @@
   },
   "searchByCourse": {
     "title": "Student progress",
-    "percentageByLab": "Percentage completed by lab"
+    "percentageByLab": "Percentage completed by lab",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
+    "generatingPdf": "Generating PDF",
+    "downloadReport": "Download Report"
   },
   "oteador": {
     "selectService": "Select service",
@@ -191,6 +196,9 @@
     "learningBandYAxis": "Average progress (%)",
     "generatingPdf": "Generating PDF",
     "downloadPdf": "Download PDF",
+    "showDetails": "Show details",
+    "hideDetails": "Hide details",
+    "downloadReport": "Download Report(s)",
     "filteringNotStarted": "Filtering by: Students who have not started any lab",
     "clearFilter": "Clear filter"
   },
@@ -199,6 +207,14 @@
     "studentReportTitle": "Student progress report",
     "grade": "Grade",
     "progressByLab": "Progress by lab",
+    "subject": "Subject",
+    "dateRange": "Date range",
+    "generatedAt": "Report generated",
+    "studentId": "Student identifier",
+    "missingEvents": "Missing events required to complete the labs",
+    "missingCount": "Missing",
+    "noMissingEvents": "No missing events. All lab requirements have been completed.",
+    "page": "Page",
     "timeProgression": "Time progression",
     "unknownStudent": "Unknown student",
     "chartFileSuffix": "chart",
