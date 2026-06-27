@@ -15,4 +15,6 @@ export const courseSubjectsMap: Record<string, string[]> = {
   'MUCNAP-TCC':   ['PL_GRAVITON', 'PL_DATA_LAKE', 'PL_EVENTS_WORKFLOWS'],
 }
 
-export const courseOptions = Object.keys(courseSubjectsMap)
+export const courseOptions = Object.keys(courseSubjectsMap).sort((a, b) =>
+  a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true }),
+)
