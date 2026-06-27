@@ -186,7 +186,7 @@ const applyFilter = () => {
     usernames: selectedUsernames.value,
     course: selectedCourse.value,
     dateRange: localRange.value,
-    dateFilterEnabled: localDateFilterEnabled.value // <-- Propagación al padre
+    dateFilterEnabled: localDateFilterEnabled.value // Propagate the setting to the parent.
   })
 }
 watch(() => props.courses, (courses) => {
@@ -212,7 +212,7 @@ function onDocumentMouseDown(e: MouseEvent) {
   if (!isDropdownOpen.value) return
   const target = e.target as Node
 
-  // Cerrar si el clic fue fuera del componente 
+  // Close when the user clicks outside the component.
   if (!rootEl.value?.contains(target)) {
     isDropdownOpen.value = false
   }

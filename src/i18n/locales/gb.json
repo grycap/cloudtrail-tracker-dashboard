@@ -37,7 +37,7 @@
   "searchByGroup": {
     "title": "Search by Group",
     "usersInRange": "Users in range of",
-    "averagePracticesResolved": "Average practices resolved",
+    "averageLabsResolved": "Average labs completed",
     "user": "User:",
     "grade": "Grade:",
     "heatmapTitle": "Progress heatmap by user",
@@ -51,7 +51,7 @@
     "goodProgress": "✅ Good progress",
     "needsAttention": "🚨 Needs attention",
     "reviewNeeded": "⚠️ Review needed",
-    "practiceColumn": "Practice",
+    "labColumn": "Lab",
     "userColumn": "User",
     "stateColumn": "State",
     "timestampColumn": "Timestamp",
@@ -59,14 +59,14 @@
     "missingEventsColumn": "Number of missing events",
     "insightCompleted": "%s completed by %d% of users",
     "insightStuck": "%s has %d% of users stuck",
-    "insightNotStarted": "%d user(s) have not started any practice",
+    "insightNotStarted": "%d user(s) have not started any lab",
     "learningBandTitle": "Group learning pace",
     "learningBandSubtitle": "Class progress range",
     "learningBandXAxis": "Date",
     "learningBandYAxis": "Average progress (%)",
     "generatingPdf": "Generating PDF",
     "downloadPdf": "Download PDF",
-    "filteringNotStarted": "Filtering by: Students who have not started any practice",
+    "filteringNotStarted": "Filtering by: Students who have not started any lab",
     "clearFilter": "Clear filter"
   }
 }

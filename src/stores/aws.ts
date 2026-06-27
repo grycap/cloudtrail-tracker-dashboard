@@ -4,56 +4,14 @@ import { AwsEvent, AwsMetrics } from './interfaces/aws'
 import { StudentProgress } from './interfaces/studentProgress'
 import api from '../services/api'
 import { resolveEventLink } from '../services/eventLinks'
-
-type RawAwsEvent = AwsEvent & {
-  userIdentity_userName?: string
-  [key: string]: unknown
-}
-
-const toRawEvents = (data: unknown): RawAwsEvent[] => (Array.isArray(data) ? (data as RawAwsEvent[]) : [])
-
-const formatLocal = (date: Date, includeTime: boolean) => {
-  const pad = (n: number) => n.toString().padStart(2, '0')
-
-  const yyyy = date.getFullYear()
-  const mm = pad(date.getMonth() + 1)
-  const dd = pad(date.getDate())
-  const dateStr = `${yyyy}-${mm}-${dd}`
-
-  if (!includeTime) return dateStr
-
-  const hh = pad(date.getHours())
-  const min = pad(date.getMinutes())
-  const ss = pad(date.getSeconds())
-  return `${dateStr}T${hh}:${min}:${ss}Z`
-}
-
-const calculateDateRange = (range: string): { start: string; end: string } => {
-  const now = new Date()
-  let start: string
-  let end: string
-
-  if (range === 'last hour' || range === 'last six hours') {
-    const offset = range === 'last hour' ? 3 : 10
-    const endDate = new Date(now.getTime() - 2 * 60 * 60 * 1000)
-    const startDate = new Date(now.getTime() - offset * 60 * 60 * 1000)
-
-    end = formatLocal(endDate, true)
-    start = formatLocal(startDate, true)
-  } else {
-    const daysMap: Record<string, number> = {
-      'last day': 1,
-      'last week': 7,
-    }
-    const daysToSubtract = daysMap[range] || 1
-    const startDate = new Date(now.getTime() - daysToSubtract * 24 * 60 * 60 * 1000)
-
-    end = formatLocal(now, false)
-    start = formatLocal(startDate, false)
-  }
-
-  return { start, end }
-}
+import {
+  calculateAwsMetrics,
+  formatLocalDate,
+  getDashboardDateRange,
+  normalizeAwsEvents,
+  toRawEvents,
+} from '../services/awsEvents'
+import { calculateStudentProgress } from '../services/studentProgress'
 
 export const useAwsStore = defineStore('aws', {
   state: () => ({
@@ -124,46 +82,15 @@ export const useAwsStore = defineStore('aws', {
       this.selectedRange = range
 
       try {
-        const { start, end } = calculateDateRange(range)
+        const { start, end } = getDashboardDateRange(range)
 
         const eventsRes = await api.client.get('/scan', { params: { from: start, to: end } })
         const rawEvents = toRawEvents(eventsRes.data)
 
-        const countExact = (eventName: string) =>
-          rawEvents.filter((event) => event.eventName === eventName).length
-
-        const countStartsWith = (eventName: string) =>
-          rawEvents.filter((event) => String(event.eventName ?? '').startsWith(eventName)).length
-
-        this.metrics = {
-          runInstances: countExact('RunInstances'),
-          createDBInstance: countStartsWith('CreateDBInstance'),
-          createFunction: countStartsWith('CreateFunction'),
-          createLoadBalancer: countExact('CreateLoadBalancer'),
-        }
-
-        this.events = rawEvents.map((event, index) => {
-          const rawDate = event.eventTime
-          const dateObj = new Date(rawDate)
-
-          const pad = (n: number) => n.toString().padStart(2, '0')
-
-          const hh = pad(dateObj.getHours())
-          const mm = pad(dateObj.getMinutes())
-          const ss = pad(dateObj.getSeconds())
-          const day = pad(dateObj.getDate())
-          const month = pad(dateObj.getMonth() + 1)
-          const year = dateObj.getFullYear()
-
-          return {
-            ...event,
-            id: index + 1,
-            formatedTime: `${day}-${month}-${year} ${hh}:${mm}:${ss}`,
-            user: event.userIdentity_userName || event.user,
-          }
-        })
+        this.metrics = calculateAwsMetrics(rawEvents)
+        this.events = normalizeAwsEvents(rawEvents, 'date-first')
       } catch (error) {
-        console.error('Error en la migración de datos AWS:', error)
+        console.error('Error loading AWS dashboard data:', error)
       } finally {
         this.loading = false
       }
@@ -188,7 +115,7 @@ export const useAwsStore = defineStore('aws', {
 
         return this.allUsers
       } catch (error) {
-        console.error('Error al obtener la lista de usuarios:', error)
+        console.error('Error fetching the user list:', error)
         this.allUsers = []
         return []
       } finally {
@@ -217,96 +144,44 @@ export const useAwsStore = defineStore('aws', {
         const eventsRes = await api.client.get(`/users/${username}`, {
           params: { from: start, to: end },
         })
-        this.events = toRawEvents(eventsRes.data).map((event, index) => {
-          const dateObj = new Date(event.eventTime)
-          const pad = (n: number) => n.toString().padStart(2, '0')
-
-          const hh = pad(dateObj.getHours())
-          const mm = pad(dateObj.getMinutes())
-          const ss = pad(dateObj.getSeconds())
-          const day = pad(dateObj.getDate())
-          const month = pad(dateObj.getMonth() + 1)
-          const year = dateObj.getFullYear()
-
-          return {
-            ...event,
-            id: index + 1,
-            formatedTime: `${hh}:${mm}:${ss} ${day}-${month}-${year}`,
-            user: event.userIdentity_userName || event.user,
-          }
-        })
+        this.events = normalizeAwsEvents(toRawEvents(eventsRes.data), 'time-first')
       } catch (error) {
-        console.error(`Error cargando datos del usuario ${username}:`, error)
+        console.error(`Error loading data for user ${username}:`, error)
       } finally {
         this.loading = false
       }
     },
-async fetchStudentProgressForUsers(
-  usernames: string[],
-  subjects: string[],
-  startDate?: string,
-  endDate?: string,
-) {
-  this.loading = true
-  try {
-    const to_date   = endDate   || formatLocal(new Date(), false)
-    const from_date = startDate || formatLocal(new Date(new Date().getTime() - 7 * 24 * 60 * 60 * 1000), false)
-
-    const referDataBySubject  = (REFERDATA.REFERDATA || {}) as Record<string, Record<string, number>>
-    const normalizedSubjectsSet = new Set(subjects.filter(Boolean))
-    const subjectOrder          = Object.keys(referDataBySubject)
-    const progressDataList: StudentProgress[] = []
-
-    for (const username of usernames) {
+    async fetchStudentProgressForUsers(usernames: string[], subjects: string[], startDate?: string, endDate?: string) {
+      this.loading = true
       try {
-        const eventsRes = await api.client.get(`/users/${username}`, {
-          params: { from: from_date, to: to_date },
-        })
+        const toDate = endDate || formatLocalDate(new Date())
+        const fromDate = startDate || formatLocalDate(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000))
 
-        const events        = (eventsRes.data || []) as AwsEvent[]
-        const studentIndex  = parseInt(username.replace('alucloud', '')) || 0
-        const remainingEventCounts = events.reduce<Record<string, number>>((acc, event) => {
-          acc[event.eventName] = (acc[event.eventName] || 0) + 1
-          return acc
-        }, {})
+        const referDataBySubject = (REFERDATA.REFERDATA || {}) as Record<string, Record<string, number>>
+        const normalizedSubjectsSet = new Set(subjects.filter(Boolean))
+        const progressDataList: StudentProgress[] = []
 
-        for (const subject of subjectOrder) {
-          if (!normalizedSubjectsSet.has(subject)) continue
+        for (const username of usernames) {
+          try {
+            const eventsRes = await api.client.get(`/users/${username}`, {
+              params: { from: fromDate, to: toDate },
+            })
 
-          const allowedEvents: Record<string, number> = referDataBySubject[subject] || {}
-          let completedPractices = 0
-
-          Object.entries(allowedEvents).forEach(([eventName, requiredCount]) => {
-            const observed = remainingEventCounts[eventName] || 0
-            const consumed = Math.min(observed, requiredCount)
-            completedPractices += consumed
-            remainingEventCounts[eventName] = Math.max(0, observed - consumed)
-          })
-
-          const totalPractices = Object.values(allowedEvents).reduce((sum, v) => sum + v, 0)
-          const progress       = totalPractices > 0 ? (completedPractices / totalPractices) * 100 : 0
-
-          progressDataList.push({
-            studentIndex,
-            studentName: username,
-            subject,
-            progress:            Math.round(Math.min(progress, 100) * 100) / 100,
-            completedPractices,
-            totalPractices,
-            events: events.filter((e: AwsEvent) => e.eventName in allowedEvents),
-          })
+            const events = toRawEvents(eventsRes.data)
+            progressDataList.push(
+              ...calculateStudentProgress(username, events, normalizedSubjectsSet, referDataBySubject),
+            )
+          } catch (error) {
+            console.error(`Error fetching data for user ${username}:`, error)
+          }
         }
-      } catch (error) {
-        console.error(`Error obteniendo datos del usuario ${username}:`, error)
-      }
-    }
 
-    this.studentProgressData = progressDataList
-  } catch (error) {
-    console.error('Error fetching student progress for users:', error)
-  } finally {
-    this.loading = false
-  }
-},
+        this.studentProgressData = progressDataList
+      } catch (error) {
+        console.error('Error fetching student progress for users:', error)
+      } finally {
+        this.loading = false
+      }
+    },
   },
 })

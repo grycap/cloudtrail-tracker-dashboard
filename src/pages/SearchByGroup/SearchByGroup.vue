@@ -77,7 +77,7 @@
                       number-color="white"
                     />
                   </div>
-                  <span class="stat-value">{{ t('searchByGroup.averagePracticesResolved') }}</span>
+                  <span class="stat-value">{{ t('searchByGroup.averageLabsResolved') }}</span>
                 </div>
               </div>
 
@@ -129,11 +129,11 @@
               </div>
 
               <h2 class="section-title">
-                Average percentage of compliance with the laboratory practices
+                Average percentage of completed labs
               </h2>
               <Chart
                 :chart-data="averageProgressChart"
-                x-axis="Laboratory practices"
+                x-axis="Labs"
                 y-axis="%"
                 title="laboratory"
                 @barClick="handleBarClick"
@@ -166,7 +166,7 @@
               </VaCardTitle>
               <HeatmapChart
                 :heatmap-data="heatmapData"
-                x-axis="Laboratory practices"
+                x-axis="Labs"
                 y-axis="User"
                 class="heatmap-block"
                 @studentClick="handleStudentRowClick"
@@ -201,8 +201,8 @@
               >
                 <Table
                   v-model:filter="searchQuery"
-                  :items="singleStudentSelected ? missingEventsRows : practiceRows"
-                  :columns="singleStudentSelected ? missingEventColumns : practiceColumns"
+                  :items="singleStudentSelected ? missingEventsRows : labRows"
+                  :columns="singleStudentSelected ? missingEventColumns : labColumns"
                   :enable-event-link="singleStudentSelected"
                 >
                   <template #search-extra>
@@ -255,7 +255,7 @@ import {
   buildHeatmapData,
   buildLearningBandChart,
   buildSingleStudentFinalGrade,
-  formatPracticeRows,
+  formatLabRows,
 } from './SearchByGroup.utils'
 import { downloadStudentProgressReports } from './SearchByGroup.pdf'
 type MiniStat = {
@@ -278,14 +278,14 @@ const { t } = useI18n()
 const { calculateRange } = useAcademicYear()
 
 
-const practiceColumns = [
-  { key: 'practiceName',         label: t('searchByGroup.practiceColumn'),        sortable: true },
+const labColumns = [
+  { key: 'labName',              label: t('searchByGroup.labColumn'),             sortable: true },
   { key: 'user',                 label: t('searchByGroup.userColumn'),            sortable: true },
   { key: 'completionPercent',    label: t('searchByGroup.stateColumn'),           sortable: true },
   { key: 'lastRelatedEventDate', label: t('searchByGroup.timestampColumn'),       sortable: true },
 ]
 const missingEventColumns = [
-  { key: 'practice',  label: t('searchByGroup.practiceColumn'),      sortable: true },
+  { key: 'lab',       label: t('searchByGroup.labColumn'),           sortable: true },
   { key: 'eventName', label: t('searchByGroup.eventColumn'),         sortable: true },
   { key: 'missing',   label: t('searchByGroup.missingEventsColumn'), sortable: true },
 ]
@@ -335,14 +335,14 @@ const singleStudentGradePercent = computed(() =>
 
 const groupMetrics = computed(() => buildGroupMetrics(awsStore.studentProgressData, courseSubjects.value))
 const groupAveragePercent = computed(() => {
-  const practicePoints = heatmapData.value.points.filter(point => point.x !== 'Nota')
-  if (!practicePoints.length) return 0
-  const resolvedCount = practicePoints.filter(point => point.v >= 80).length
-  return Math.round((resolvedCount / practicePoints.length) * 100)
+  const labPoints = heatmapData.value.points.filter(point => point.x !== 'Nota')
+  if (!labPoints.length) return 0
+  const resolvedCount = labPoints.filter(point => point.v >= 80).length
+  return Math.round((resolvedCount / labPoints.length) * 100)
 })
 
-const practiceRows = computed(() => {
-  const rows = formatPracticeRows(awsStore.studentProgressData)
+const labRows = computed(() => {
+  const rows = formatLabRows(awsStore.studentProgressData)
   if (filterOnlyNotStartedStudents.value) {
     const subjectsSet = new Set(courseSubjects.value)
     const startedStudents = new Set(

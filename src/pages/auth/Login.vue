@@ -88,7 +88,7 @@ const submit = async () => {
   if (validate()) {
     try {
       await authStore.login(formData.username, formData.password)
-      // init({ message: 'Inicio de sesión exitoso', color: 'success' })
+      // init({ message: 'Login successful', color: 'success' })
       push({ name: 'dashboard' })
     } catch (error) {
       init({ message: 'Error al iniciar sesión: ' + getErrorMessage(error), color: 'danger' })

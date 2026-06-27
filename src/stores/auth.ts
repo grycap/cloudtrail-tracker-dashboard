@@ -79,7 +79,7 @@ export const useAuthStore = defineStore('auth', {
         })
         return { success: true }
       } catch (error) {
-        console.error('Error al actualizar la contraseña:', error)
+        console.error('Error updating password:', error)
         throw error
       }
     },

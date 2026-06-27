@@ -65,12 +65,12 @@
       <VaCard class="page-card p-2 sm:p-4 overflow-visible">
         <VaCard class="content-card">
           <h2 class="section-title">
-            Percentage completed by practice
+            Percentage completed by lab
           </h2>
           <Chart
-            ref="practiceChartRef"
-            :chart-data="practiceCompletionChart"
-            x-axis="Laboratory practices"
+            ref="labChartRef"
+            :chart-data="labCompletionChart"
+            x-axis="Labs"
             y-axis="%"
             title="laboratory"
             @barClick="handleBarClick"
@@ -159,7 +159,7 @@ const selectedDateRange = ref<{ start: Date; end: Date } | null>(calculateRange(
 const dateFilterEnabled = ref(true)
 const searchQuery = ref('')
 const tableContainerRef = ref<HTMLElement | null>(null)
-const practiceChartRef = ref<InstanceType<typeof Chart> | null>(null)
+const labChartRef = ref<InstanceType<typeof Chart> | null>(null)
 const isExportingPdf = ref(false)
 
 const courseSubjects = computed(() =>
@@ -167,7 +167,7 @@ const courseSubjects = computed(() =>
 )
 
 const missingEventColumns = [
-  { key: 'practice',  label: 'Practice',                sortable: true },
+  { key: 'lab',       label: 'Lab',                     sortable: true },
   { key: 'eventName', label: 'Event',                   sortable: true },
   { key: 'missing',   label: 'Number of missing events', sortable: true },
 ]
@@ -187,7 +187,7 @@ const studentFinalGradeLabel = computed(() =>
 )
 
 const hasChartData = computed(() =>
-  (practiceCompletionChart.value.datasets[0]?.data?.length ?? 0) > 0
+  (labCompletionChart.value.datasets[0]?.data?.length ?? 0) > 0
 )
 
 const referData = computed<Record<string, Record<string, number>>>(() => {
@@ -202,19 +202,19 @@ const referData = computed<Record<string, Record<string, number>>>(() => {
   return references.REFERDATA ?? {}
 })
 
-const practiceCompletionChart = computed(() => {
+const labCompletionChart = computed(() => {
   const labels = courseSubjects.value
-  const missingByPractice = missingEventsRows.value.reduce<Record<string, number>>((acc, row) => {
-    acc[row.practice] = (acc[row.practice] || 0) + row.missing
+  const missingByLab = missingEventsRows.value.reduce<Record<string, number>>((acc, row) => {
+    acc[row.lab] = (acc[row.lab] || 0) + row.missing
     return acc
   }, {})
 
-  const data = labels.map((practice) => {
-    const totalRequired = Object.entries(referData.value[practice] || {}).reduce((sum, [k, v]) => {
+  const data = labels.map((lab) => {
+    const totalRequired = Object.entries(referData.value[lab] || {}).reduce((sum, [k, v]) => {
       return k === 'totalref' ? sum : sum + Number(v)
     }, 0)
     if (totalRequired <= 0) return 0
-    const completed = Math.max(0, totalRequired - (missingByPractice[practice] || 0))
+    const completed = Math.max(0, totalRequired - (missingByLab[lab] || 0))
     return Number(((completed / totalRequired) * 100).toFixed(2))
   })
 
@@ -254,7 +254,7 @@ const handleAfterEnter = () => {
 }
 
 const handlePdfExport = async () => {
-  const canvas = practiceChartRef.value?.getCanvas()
+  const canvas = labChartRef.value?.getCanvas()
   if (!canvas || !selectedCourseLabel.value) return
 
   isExportingPdf.value = true
