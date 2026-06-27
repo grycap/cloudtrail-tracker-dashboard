@@ -5,7 +5,27 @@
     "password": "Contraseña",
     "recover_password": "Recuperar contraseña",
     "reset_password": "Restablecer contraseña",
-    "change-password": "Cambiar contraseña"
+    "change-password": "Cambiar contraseña",
+    "keepSignedIn": "Mantener mi sesión iniciada en este dispositivo",
+    "forgotPassword": "¿Has olvidado la contraseña?",
+    "loginError": "Error al iniciar sesión: {error}",
+    "passwordReset": "Restablecer contraseña",
+    "passwordResetHelp": "Introduce tu nombre de usuario y te enviaremos un código para restablecer la contraseña.",
+    "enterUsername": "Introduce tu nombre de usuario",
+    "recoverPassword": "Recuperar contraseña",
+    "backToLogin": "Volver al inicio de sesión",
+    "checkEmail": "Revisa tu correo",
+    "checkEmailHelp": "Hemos enviado las instrucciones para restablecer la contraseña a tu correo. Revisa tu bandeja de entrada y la carpeta de correo no deseado.",
+    "changePassword": "Cambiar contraseña",
+    "currentPassword": "Contraseña actual",
+    "newPassword": "Nueva contraseña",
+    "confirmNewPassword": "Confirmar nueva contraseña",
+    "passwordUpdated": "Contraseña actualizada correctamente",
+    "updateError": "Se produjo un error al actualizar la contraseña.",
+    "confirmReset": "Confirmar restablecimiento",
+    "confirmationCode": "Código de confirmación",
+    "confirmPasswordReset": "Confirmar nueva contraseña",
+    "passwordResetSuccess": "Contraseña restablecida correctamente"
   },
   "menu": {
     "auth": "Autenticación",
@@ -16,7 +36,10 @@
     "searchByGroup": "Buscar por Grupo",
     "login": "Iniciar sesión",
     "preferences": "Preferencias",
-    "login-singup": "Iniciar sesión/Registrarse"
+    "login-singup": "Iniciar sesión/Registrarse",
+    "search-by-user": "Buscar por usuario",
+    "search-by-course": "Buscar por curso",
+    "search-by-group": "Buscar por grupo"
   },
   "user": {
     "logout": "Cerrar sesión",
@@ -35,6 +58,92 @@
     "language": "Idioma",
     "appearance": "Apariencia"
   },
+  "common": {
+    "username": "Nombre de usuario",
+    "user": "Usuario",
+    "users": "Usuarios",
+    "course": "Curso",
+    "services": "Servicios",
+    "event": "Evento",
+    "timestamp": "Marca de tiempo",
+    "lab": "Práctica",
+    "labs": "Prácticas",
+    "grade": "Nota",
+    "missingEvents": "Número de eventos faltantes",
+    "times": "N.º de veces",
+    "details": "Detalles",
+    "search": "Buscar",
+    "searchPlaceholder": "Buscar...",
+    "downloadPdf": "Descargar PDF",
+    "noData": "No hay datos disponibles",
+    "loading": "Cargando",
+    "progressPercent": "Progreso (%)",
+    "cancel": "Cancelar",
+    "unknownError": "Error desconocido"
+  },
+  "table": {
+    "show": "Mostrar",
+    "entries": "entradas"
+  },
+  "filters": {
+    "dates": "Fechas",
+    "usernames": "Usuarios",
+    "searchUsers": "Buscar usuarios",
+    "noResults": "Sin resultados para «{query}»",
+    "clearSelection": "Limpiar selección",
+    "selectAll": "Seleccionar todos",
+    "selected": "{users} seleccionado | {users} seleccionados"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "selectTimeRange": "Selecciona el intervalo de tiempo",
+    "servicesUsed": "Servicios de AWS utilizados",
+    "usersUsedServices": "Usuarios que han utilizado servicios de AWS",
+    "lastHour": "Última hora",
+    "lastSixHours": "Últimas seis horas",
+    "lastDay": "Último día",
+    "lastWeek": "Última semana"
+  },
+  "metrics": {
+    "ec2Running": "EC2 en ejecución",
+    "rdsRunning": "RDS en ejecución",
+    "autoScalingGroups": "Grupos de Auto Scaling",
+    "elb": "Balanceadores ELB",
+    "unattachedElasticIp": "IP elásticas sin asociar",
+    "lambdaFunctions": "Funciones Lambda",
+    "ec2Instances": "Instancias EC2",
+    "rdsInstances": "Instancias RDS",
+    "loadBalancers": "Balanceadores de carga"
+  },
+  "columns": {
+    "owner": "Propietario",
+    "type": "Tipo",
+    "state": "Estado",
+    "launchTime": "Hora de lanzamiento",
+    "created": "Creado",
+    "name": "Nombre",
+    "desired": "Deseado",
+    "min": "Mín.",
+    "max": "Máx.",
+    "publicIp": "IP pública",
+    "instanceId": "ID de instancia",
+    "privateIp": "IP privada",
+    "bucketName": "Nombre del bucket"
+  },
+  "searchByUser": {
+    "title": "Buscar por usuario",
+    "servicesUsedBy": "Servicios utilizados por {user}"
+  },
+  "searchByCourse": {
+    "title": "Buscar por curso",
+    "percentageByLab": "Porcentaje completado por práctica"
+  },
+  "oteador": {
+    "selectService": "Selecciona un servicio",
+    "selectRegion": "Selecciona una región de AWS",
+    "distributionBy": "Distribución por {field}",
+    "noInstances": "No hay instancias de {service} en {region}."
+  },
   "vuestic": {
     "toggleDropdown": "alternar menú desplegable",
     "reset": "Restablecer"
@@ -42,7 +151,8 @@
   "searchByGroup": {
     "title": "Buscar por Grupo",
     "usersInRange": "Usuarios en rango:",
-    "averageLabsResolved": "Promedio de practicas resueltas",
+    "averageLabsResolved": "Promedio de prácticas resueltas",
+    "averageCompletedLabs": "Porcentaje medio de prácticas completadas",
     "user": "Usuario:",
     "grade": "Nota:",
     "heatmapTitle": "Heatmap de Progreso por Usuario",

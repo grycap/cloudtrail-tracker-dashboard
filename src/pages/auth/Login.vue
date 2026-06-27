@@ -4,13 +4,13 @@
     @submit.prevent="submit"
   >
     <h1 class="font-semibold text-4xl mb-4">
-      Log in
+      {{ t('auth.login') }}
     </h1>
     <VaInput
       v-model="formData.username"
       :rules="[validators.required]"
       class="mb-4"
-      label="Username"
+      :label="t('common.username')"
       type="username"
       background="textInput"
       @keydown.enter="submit"
@@ -24,7 +24,7 @@
         :rules="[validators.required]"
         :type="isPasswordVisible.value ? 'text' : 'password'"
         class="mb-4"
-        label="Password"
+        :label="t('auth.password')"
         background="textInput"
         @keydown.enter="submit"
         @clickAppendInner.stop="isPasswordVisible.value = !isPasswordVisible.value"
@@ -43,13 +43,13 @@
       <VaCheckbox
         v-model="formData.keepLoggedIn"
         class="mb-2 sm:mb-0"
-        label="Keep me signed in on this device"
+        :label="t('auth.keepSignedIn')"
       />
       <RouterLink
         :to="{ name: 'recover-password' }"
         class="mt-2 sm:mt-0 sm:ml-1 font-semibold text-primary"
       >
-        Forgot password?
+        {{ t('auth.forgotPassword') }}
       </RouterLink>
     </div>
 
@@ -58,7 +58,7 @@
         class="w-full"
         @click="submit"
       >
-        Login
+        {{ t('auth.login') }}
       </VaButton>
     </div>
   </VaForm>
@@ -70,13 +70,15 @@ import { useRouter } from 'vue-router'
 import { useForm, useToast } from 'vuestic-ui'
 import { validators } from '../../services/utils'
 import { useAuthStore } from '../../stores/auth'
+import { useI18n } from 'vue-i18n'
 
 const { validate } = useForm('form')
 const { push } = useRouter()
 const { init } = useToast()
 const authStore = useAuthStore()
+const { t } = useI18n()
 
-const getErrorMessage = (error: unknown) => error instanceof Error ? error.message : 'Error desconocido'
+const getErrorMessage = (error: unknown) => error instanceof Error ? error.message : t('common.unknownError')
 
 const formData = reactive({
   username: '',
@@ -91,7 +93,7 @@ const submit = async () => {
       // init({ message: 'Login successful', color: 'success' })
       push({ name: 'dashboard' })
     } catch (error) {
-      init({ message: 'Error al iniciar sesión: ' + getErrorMessage(error), color: 'danger' })
+      init({ message: t('auth.loginError', { error: getErrorMessage(error) }), color: 'danger' })
     }
   }
 }

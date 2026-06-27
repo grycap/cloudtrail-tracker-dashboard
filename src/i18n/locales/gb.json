@@ -5,7 +5,27 @@
     "password": "Password",
     "recover_password": "Recover password",
     "reset_password": "Reset password",
-    "change-password": "Change password"
+    "change-password": "Change password",
+    "keepSignedIn": "Keep me signed in on this device",
+    "forgotPassword": "Forgot password?",
+    "loginError": "Login failed: {error}",
+    "passwordReset": "Password reset",
+    "passwordResetHelp": "Enter your username and we'll send you a code to reset your password.",
+    "enterUsername": "Enter your username",
+    "recoverPassword": "Recover password",
+    "backToLogin": "Back to login",
+    "checkEmail": "Check your email",
+    "checkEmailHelp": "Password reset instructions have been sent to your email. Check your inbox and spam folder.",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmNewPassword": "Confirm new password",
+    "passwordUpdated": "Password updated successfully",
+    "updateError": "An error occurred while updating the password.",
+    "confirmReset": "Confirm reset",
+    "confirmationCode": "Confirmation code",
+    "confirmPasswordReset": "Confirm password reset",
+    "passwordResetSuccess": "Password reset successfully"
   },
   "menu": {
     "auth": "Auth",
@@ -18,7 +38,10 @@
     "signup": "Signup",
     "recover-password": "Recover password",
     "recover-password-email": "Recover password email",
-    "users": "Users"
+    "users": "Users",
+    "search-by-user": "Search by user",
+    "search-by-course": "Search by course",
+    "search-by-group": "Search by group"
   },
   "user": {
     "language": "Change language",
@@ -37,6 +60,92 @@
     "language": "Language",
     "appearance": "Appearance"
   },
+  "common": {
+    "username": "Username",
+    "user": "User",
+    "users": "Users",
+    "course": "Course",
+    "services": "Services",
+    "event": "Event",
+    "timestamp": "Timestamp",
+    "lab": "Lab",
+    "labs": "Labs",
+    "grade": "Grade",
+    "missingEvents": "Number of missing events",
+    "times": "No. of times",
+    "details": "Details",
+    "search": "Search",
+    "searchPlaceholder": "Search...",
+    "downloadPdf": "Download PDF",
+    "noData": "No available data",
+    "loading": "Loading",
+    "progressPercent": "Progress (%)",
+    "cancel": "Cancel",
+    "unknownError": "Unknown error"
+  },
+  "table": {
+    "show": "Show",
+    "entries": "entries"
+  },
+  "filters": {
+    "dates": "Dates",
+    "usernames": "Usernames",
+    "searchUsers": "Search users",
+    "noResults": "No results for “{query}”",
+    "clearSelection": "Clear selection",
+    "selectAll": "Select all",
+    "selected": "{users} selected | {users} selected"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "selectTimeRange": "Select time range",
+    "servicesUsed": "AWS services used",
+    "usersUsedServices": "Users who have used AWS services",
+    "lastHour": "Last hour",
+    "lastSixHours": "Last six hours",
+    "lastDay": "Last day",
+    "lastWeek": "Last week"
+  },
+  "metrics": {
+    "ec2Running": "EC2 running",
+    "rdsRunning": "RDS running",
+    "autoScalingGroups": "Auto Scaling Groups",
+    "elb": "ELB load balancers",
+    "unattachedElasticIp": "Unattached Elastic IPs",
+    "lambdaFunctions": "Lambda functions",
+    "ec2Instances": "EC2 instances",
+    "rdsInstances": "RDS instances",
+    "loadBalancers": "Load balancers"
+  },
+  "columns": {
+    "owner": "Owner",
+    "type": "Type",
+    "state": "State",
+    "launchTime": "Launch time",
+    "created": "Created",
+    "name": "Name",
+    "desired": "Desired",
+    "min": "Min",
+    "max": "Max",
+    "publicIp": "Public IP",
+    "instanceId": "Instance ID",
+    "privateIp": "Private IP",
+    "bucketName": "Bucket name"
+  },
+  "searchByUser": {
+    "title": "Search by user",
+    "servicesUsedBy": "Services used by {user}"
+  },
+  "searchByCourse": {
+    "title": "Search by course",
+    "percentageByLab": "Percentage completed by lab"
+  },
+  "oteador": {
+    "selectService": "Select service",
+    "selectRegion": "Select AWS region",
+    "distributionBy": "Distribution by {field}",
+    "noInstances": "No instances of {service} in {region}."
+  },
   "vuestic": {
     "toggleDropdown": "toggle dropdown",
     "reset": "Reset"
@@ -45,6 +154,7 @@
     "title": "Search by Group",
     "usersInRange": "Users in range of",
     "averageLabsResolved": "Average labs completed",
+    "averageCompletedLabs": "Average percentage of completed labs",
     "user": "User:",
     "grade": "Grade:",
     "heatmapTitle": "Progress heatmap by user",

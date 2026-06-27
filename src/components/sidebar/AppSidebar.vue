@@ -47,6 +47,7 @@
 
 <script setup>
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../../stores/auth'
 import VuesticLogo from '../VuesticLogo.vue'
@@ -66,6 +67,7 @@ const sidebarWidth = computed(() => {
 const authStore = useAuthStore()
 const router = useRouter()
 const currentRoute = useRoute()
+const { t } = useI18n()
 
 const routes = computed(() => {
   const adminRoute = router.options.routes.find((route) => route.name === 'admin')
@@ -82,7 +84,7 @@ const routes = computed(() => {
 const iconFor = (route) => route.meta?.icon
 const navigate   = (route) => router.push(`/${route.path}`)
 const isActive   = (route) => currentRoute.name === route.name
-const formatName = (name) => name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+const formatName = (name) => t(`menu.${name}`)
 </script>
 
 <style scoped>

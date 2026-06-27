@@ -9,7 +9,7 @@
       v-else
       class="empty-state"
     >
-      No available data
+      {{ t('common.noData') }}
     </div>
   </div>
 </template>
@@ -31,6 +31,9 @@ import {
   Filler,
 } from 'chart.js'
 import { useColors } from 'vuestic-ui'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 ChartJS.register(Title, Tooltip, Legend, LineElement, PointElement, CategoryScale, LinearScale, Filler)
 

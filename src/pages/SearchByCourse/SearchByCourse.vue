@@ -1,7 +1,7 @@
 <template>
   <section class="page-shell">
     <h1 class="page-title">
-      Search by Course
+      {{ t('searchByCourse.title') }}
     </h1>
     <VaCard class="page-card p-2 sm:p-4 overflow-visible">
       <div class="filters-panel search-course-filters mb-6">
@@ -10,7 +10,7 @@
             <label
               for="course"
               style="color: var(--va-plain-text)"
-            >Course</label>
+            >{{ t('common.course') }}</label>
             <VaSelect
               id="course"
               v-model="selectedCourse"
@@ -42,7 +42,7 @@
             :disabled="!selectedCourse"
             @click="performSearch"
           >
-            Search
+            {{ t('common.search') }}
           </VaButton>
         </div>
       </div>
@@ -62,12 +62,12 @@
       <VaCard class="page-card p-2 sm:p-4 overflow-visible">
         <VaCard class="content-card">
           <h2 class="section-title">
-            Percentage completed by lab
+            {{ t('searchByCourse.percentageByLab') }}
           </h2>
           <Chart
             ref="labChartRef"
             :chart-data="labCompletionChart"
-            x-axis="Labs"
+            :x-axis="t('common.labs')"
             y-axis="%"
             title="laboratory"
             @barClick="handleBarClick"
@@ -79,7 +79,7 @@
               class="details-button"
               @click="display = !display"
             >
-              Details
+              {{ t('common.details') }}
             </VaButton>
 
             <VaButton
@@ -89,11 +89,11 @@
               :disabled="!hasSearched || !hasChartData || isExportingPdf"
               @click="handlePdfExport"
             >
-              Download PDF
+              {{ t('common.downloadPdf') }}
             </VaButton>
 
             <div class="course-grade-summary">
-              <span class="course-grade-label">Grade</span>
+              <span class="course-grade-label">{{ t('common.grade') }}</span>
               <strong>{{ studentFinalGradeLabel }}</strong>
             </div>
           </div>
@@ -137,6 +137,7 @@ import Table from '../../components/Table.vue'
 import dayjs from 'dayjs'
 import { REFERDATA } from '../../data/evenprac'
 import { buildSingleStudentFinalGrade } from '../SearchByGroup/SearchByGroup.utils'
+import { useI18n } from 'vue-i18n'
 
 type ReferenceDataSet = Record<string, Record<string, number>>
 
@@ -145,6 +146,7 @@ const authStore = useAuthStore()
 const route = useRoute()
 const { calculateRange } = useAcademicYear()
 const { getColor } = useColors()
+const { t } = useI18n()
 
 const selectedCourseLabel = ref('')
 const hasSearched = ref(false)
@@ -162,11 +164,11 @@ const courseSubjects = computed(() =>
   Array.from(new Set(courseSubjectsMap[selectedCourseLabel.value] || []))
 )
 
-const missingEventColumns = [
-  { key: 'lab',       label: 'Lab',                     sortable: true },
-  { key: 'eventName', label: 'Event',                   sortable: true },
-  { key: 'missing',   label: 'Number of missing events', sortable: true },
-]
+const missingEventColumns = computed(() => [
+  { key: 'lab',       label: t('common.lab'),           sortable: true },
+  { key: 'eventName', label: t('common.event'),         sortable: true },
+  { key: 'missing',   label: t('common.missingEvents'), sortable: true },
+])
 
 const { missingEventsRows } = useMissingEvents(
   courseSubjects,

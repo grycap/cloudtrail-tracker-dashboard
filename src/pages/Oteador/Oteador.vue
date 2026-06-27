@@ -30,7 +30,7 @@
           <div class="filter-field">
             <label
               style="color: var(--va-plain-text)"
-            >Select Service</label>
+            >{{ t('oteador.selectService') }}</label>
             <VaSelect
               :model-value="store.selectedService"
               :options="SERVICE_OPTIONS"
@@ -43,7 +43,7 @@
             <label
               for="course"
               style="color: var(--va-plain-text)"
-            >Select AWS region</label>
+            >{{ t('oteador.selectRegion') }}</label>
             <VaSelect
               :model-value="store.selectedRegion"
               :options="store.availableRegions"
@@ -58,13 +58,13 @@
           class="mb-5"
         >
           <h4 class="va-h3 text-center mb-4">
-            Distribution by {{ store.chartXAxis }}
+            {{ t('oteador.distributionBy', { field: store.chartXAxis }) }}
           </h4>
           <div style="height: 350px;">
             <Chart
               :chart-data="store.chartData"
               :x-axis="store.chartXAxis"
-              y-axis="#times"
+              :y-axis="t('common.times')"
               @barClick="onBarClick"
             />
           </div>
@@ -74,8 +74,7 @@
           class="text-center py-8"
         >
           <p class="va-text-secondary">
-            No instances of <strong>{{ store.selectedService }}</strong>
-            in <strong>{{ store.selectedRegion }}</strong>.
+            {{ t('oteador.noInstances', { service: store.selectedService, region: store.selectedRegion }) }}
           </p>
         </div>
         <VaButton
@@ -83,14 +82,14 @@
           class="mb-4 details-button"
           @click="display = !display"
         >
-          Details
+          {{ t('common.details') }}
         </VaButton>
         <Transition name="expand">
           <div v-if="!display">
             <Table
               v-model:filter="searchQuery"
               :items="store.items"
-              :columns="store.currentColumns"
+              :columns="translatedColumns"
               :loading="store.loadingService"
               :link-column-key="linkColumnKey"
             />
@@ -109,8 +108,34 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { VaButton } from 'vuestic-ui'
 import Chart from '../../components/Chart.vue'
 import Table from '../../components/Table.vue'
+import { useI18n } from 'vue-i18n'
 
+const { t } = useI18n()
 const store = useOteadorStore()
+
+const columnTranslationKeys: Record<string, string> = {
+  Owner: 'columns.owner',
+  Type: 'columns.type',
+  State: 'columns.state',
+  'Launch Time': 'columns.launchTime',
+  Created: 'columns.created',
+  Name: 'columns.name',
+  Desired: 'columns.desired',
+  Min: 'columns.min',
+  Max: 'columns.max',
+  'Public IP': 'columns.publicIp',
+  'Instance ID': 'columns.instanceId',
+  'Private IP': 'columns.privateIp',
+  'Bucket Name': 'columns.bucketName',
+}
+
+const translatedColumns = computed(() =>
+  store.currentColumns.map((column) => ({
+    ...column,
+    label: columnTranslationKeys[column.label] ? t(columnTranslationKeys[column.label]) : column.label,
+  })),
+)
+
 const searchQuery = ref('')
 const display = ref(true)
 const REFRESH_INTERVAL_MS = 12000

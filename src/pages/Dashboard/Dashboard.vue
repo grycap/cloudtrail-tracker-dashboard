@@ -8,7 +8,7 @@
   <template v-else-if="awsStore.events && awsStore.events.length > 0">
     <div class="page-shell">
       <h1 class="page-title">
-        Dashboard
+        {{ t('dashboard.title') }}
       </h1>
       <div
         class="p-4 widgets-card"
@@ -21,32 +21,34 @@
         <VaCard class="chart-card">
           <div class="time-range-field">
             <label style="color: var(--va-plain-text)">
-              Select time range
+              {{ t('dashboard.selectTimeRange') }}
             </label>
             <VaSelect
               v-model="timeRange"
               :options="options"
+              text-by="label"
+              value-by="value"
               background="textInput"
               color="primary"
               class="date-select"
             />
           </div>
           <VaCardTitle style="color: var(--va-chart-title)">
-            AWS services used in the last hour
+            {{ t('dashboard.servicesUsed') }}
           </VaCardTitle>
           <Chart
             :chart-data="awsStore.chartDataServices"
-            x-axis="Services"
-            y-axis="#times"
+            :x-axis="t('common.services')"
+            :y-axis="t('common.times')"
             @barClick="handleBarClick"
           />
           <VaCardTitle style="color: var(--va-chart-title)">
-            Users who have used AWS services
+            {{ t('dashboard.usersUsedServices') }}
           </VaCardTitle>
           <Chart
             :chart-data="awsStore.chartDataUsers"
-            x-axis="Users"
-            y-axis="#times"
+            :x-axis="t('common.users')"
+            :y-axis="t('common.times')"
             @barClick="handleBarClick"
           />
           <VaButton
@@ -54,7 +56,7 @@
             class="mb-4 details-button"
             @click="display = !display"
           >
-            Details
+            {{ t('common.details') }}
           </VaButton>
           <Transition
             name="expand"
@@ -85,17 +87,24 @@ import { VaCard, VaSelect } from 'vuestic-ui'
 import InfoWidgets from '../../components/InfoWidgets.vue'
 import LoadingSpinner from '../../components/LoadingSpinner.vue'
 import { useAwsStore } from '../../stores/aws'
-import { ref, onMounted, watch, nextTick } from 'vue'
+import { ref, computed, onMounted, watch, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 import Chart from '../../components/Chart.vue'
 import Table from '../../components/Table.vue'
-const eventColumns = [
+const { t } = useI18n()
+const eventColumns = computed(() => [
   { key: 'id', label: '#', sortable: true },
-  { key: 'user', label: 'User', sortable: true },
-  { key: 'eventName', label: 'Event', sortable: true },
-  { key: 'formatedTime', label: 'Timestamp', sortable: true },
-]
+  { key: 'user', label: t('common.user'), sortable: true },
+  { key: 'eventName', label: t('common.event'), sortable: true },
+  { key: 'formatedTime', label: t('common.timestamp'), sortable: true },
+])
 
-const options = ['last hour', 'last six hours', 'last day', 'last week']
+const options = computed(() => [
+  { value: 'last hour', label: t('dashboard.lastHour') },
+  { value: 'last six hours', label: t('dashboard.lastSixHours') },
+  { value: 'last day', label: t('dashboard.lastDay') },
+  { value: 'last week', label: t('dashboard.lastWeek') },
+])
 const timeRange = ref('last hour')
 const display = ref(true)
 

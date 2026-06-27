@@ -5,7 +5,7 @@
   >
     <VaCheckbox
       v-model="showInput"
-      label="Dates"
+      :label="t('filters.dates')"
       style="color: var(--va-plain-text)"
       class="whitespace-nowrap date-checkbox flex-none"
     />
@@ -88,6 +88,9 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useAcademicYear } from '../composables/useAcademicYear'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const props = defineProps<{
   modelValue: { start: Date; end: Date } | null

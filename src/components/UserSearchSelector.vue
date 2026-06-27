@@ -3,7 +3,7 @@
     <label
       for="username"
       style="color: var(--va-plain-text)"
-    >Username</label>
+    >{{ t('common.username') }}</label>
 
     <VaSelect
       v-if="authStore.isProfessor"
@@ -46,6 +46,9 @@
 import { VaSelect, VaInput } from 'vuestic-ui'
 import { useAuthStore } from '../stores/auth'
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const authStore = useAuthStore()
 
