@@ -125,11 +125,11 @@
               </div>
 
               <h2 class="section-title">
-                Average percentage of completed labs
+                {{ t('searchByGroup.averageCompletedLabs') }}
               </h2>
               <Chart
                 :chart-data="averageProgressChart"
-                x-axis="Labs"
+                :x-axis="t('common.labs')"
                 y-axis="%"
                 title="laboratory"
                 @barClick="handleBarClick"
@@ -162,8 +162,8 @@
               </VaCardTitle>
               <HeatmapChart
                 :heatmap-data="heatmapData"
-                x-axis="Labs"
-                y-axis="User"
+                :x-axis="t('common.labs')"
+                :y-axis="t('common.user')"
                 class="heatmap-block"
                 @studentClick="handleStudentRowClick"
               />
@@ -273,17 +273,17 @@ const { t } = useI18n()
 const { calculateRange } = useAcademicYear()
 
 
-const labColumns = [
+const labColumns = computed(() => [
   { key: 'labName',              label: t('searchByGroup.labColumn'),             sortable: true },
   { key: 'user',                 label: t('searchByGroup.userColumn'),            sortable: true },
   { key: 'completionPercent',    label: t('searchByGroup.stateColumn'),           sortable: true },
   { key: 'lastRelatedEventDate', label: t('searchByGroup.timestampColumn'),       sortable: true },
-]
-const missingEventColumns = [
+])
+const missingEventColumns = computed(() => [
   { key: 'lab',       label: t('searchByGroup.labColumn'),           sortable: true },
   { key: 'eventName', label: t('searchByGroup.eventColumn'),         sortable: true },
   { key: 'missing',   label: t('searchByGroup.missingEventsColumn'), sortable: true },
-]
+])
 
 const selectedDateRange = ref<{ start: string; end: string } | null>(null)
 const currentRange = ref<{ start: Date; end: Date } | null>(null)
@@ -528,6 +528,15 @@ const handlePdfExport = async () => {
       courseSubjects.value,
       selectedStudentsFrom.value,
       selectedStudentsTo.value,
+      {
+        title: t('pdf.studentReportTitle'),
+        grade: t('common.grade'),
+        progressLabel: t('common.progressPercent'),
+        progressByLab: t('pdf.progressByLab'),
+        timeProgression: t('pdf.timeProgression'),
+        unknownStudent: t('pdf.unknownStudent'),
+        reportFileSuffix: t('pdf.reportFileSuffix'),
+      },
     )
   } catch (error) {
     console.error('Error generating PDF report:', error)

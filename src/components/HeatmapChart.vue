@@ -14,7 +14,7 @@
       v-else
       class="empty-state"
     >
-      No available data
+      {{ t('common.noData') }}
     </div>
   </div>
 </template>
@@ -26,6 +26,9 @@ import ChartDataLabels from 'chartjs-plugin-datalabels'
 import { Chart as ChartJS, CategoryScale, LinearScale, Tooltip, Legend } from 'chart.js'
 import { MatrixController, MatrixElement } from 'chartjs-chart-matrix'
 import { useColors } from 'vuestic-ui'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 ChartJS.register(CategoryScale, LinearScale, Tooltip, Legend, MatrixController, MatrixElement, ChartDataLabels)
 
@@ -40,7 +43,7 @@ const props = defineProps({
   },
   yAxis: {
     type: String,
-    default: 'User',
+    default: 'Student',
   },
 })
 
@@ -90,7 +93,7 @@ const colorForValue = (value, raw) => {
 const chartData = computed(() => ({
   datasets: [
     {
-      label: 'Progreso (%)',
+      label: t('common.progressPercent'),
       data: props.heatmapData.points,
       borderWidth: (context) => {
         return isNotaPoint(context.raw) ? 2 : 0.1

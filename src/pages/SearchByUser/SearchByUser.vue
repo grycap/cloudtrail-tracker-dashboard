@@ -8,7 +8,7 @@
   <template v-else>
     <div class="page-shell">
       <h1 class="page-title">
-        Search by User
+        {{ t('searchByUser.title') }}
       </h1>
       <div
         class="p-4 widgets-card mb-4"
@@ -37,19 +37,19 @@
             class="search-button-fixed form-action-button"
             @click="search"
           >
-            Search
+            {{ t('common.search') }}
           </VaButton>
         </div>
 
         <div class="charts-column mb-4">
           <VaCard>
             <VaCardTitle style="color: var(--va-chart-title)">
-              Services used by {{ appliedUserName }}
+              {{ t('searchByUser.servicesUsedBy', { user: appliedUserName }) }}
             </VaCardTitle>
             <Chart
               :chart-data="awsStore.chartDataServices"
-              x-axis="Services"
-              y-axis="#times"
+              :x-axis="t('common.services')"
+              :y-axis="t('common.times')"
               @barClick="handleBarClick"
             />
           </VaCard>
@@ -60,7 +60,7 @@
           class="details-button"
           @click="display = !display"
         >
-          Details
+          {{ t('common.details') }}
         </VaButton>
 
         <Transition
@@ -85,7 +85,8 @@
 <script setup lang="ts">
 import { VaButton, VaCard, VaCardTitle } from 'vuestic-ui'
 import { useAcademicYear } from '../../composables/useAcademicYear'
-import { ref, onMounted, nextTick } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
+import { useI18n } from 'vue-i18n'
 import InfoWidgets from '../../components/InfoWidgets.vue'
 import LoadingSpinner from '../../components/LoadingSpinner.vue'
 import DateFilter from '../../components/DateFilter.vue'
@@ -97,12 +98,13 @@ import Chart from '../../components/Chart.vue'
 import Table from '../../components/Table.vue'
 import dayjs from 'dayjs'
 
-const eventColumns = [
+const { t } = useI18n()
+const eventColumns = computed(() => [
   { key: 'id',           label: '#',         sortable: true },
-  { key: 'user',         label: 'User',       sortable: true },
-  { key: 'eventName',    label: 'Event',      sortable: true },
-  { key: 'formatedTime', label: 'Timestamp',  sortable: true },
-]
+  { key: 'user',         label: t('common.user'),      sortable: true },
+  { key: 'eventName',    label: t('common.event'),     sortable: true },
+  { key: 'formatedTime', label: t('common.timestamp'), sortable: true },
+])
 
 const WIDGET_EVENT_MAP: Record<string, string> = {
   runInstances:       'RunInstances',

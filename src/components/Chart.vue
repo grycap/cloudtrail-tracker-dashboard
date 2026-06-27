@@ -12,7 +12,7 @@
       v-else
       class="empty-state"
     >
-      No available data
+      {{ t('common.noData') }}
     </div>
   </div>
 </template>
@@ -23,6 +23,9 @@ import { Chart, Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale }
 import { computed, ref } from 'vue'
 import ChartDataLabels from 'chartjs-plugin-datalabels'
 import { useColors } from 'vuestic-ui'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 Chart.register(Title, Tooltip, Legend, BarElement, CategoryScale, LinearScale, ChartDataLabels)
 const { getColor, colorToRgba, currentPresetName } = useColors()
 const props = defineProps({

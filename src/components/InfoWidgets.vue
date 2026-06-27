@@ -42,6 +42,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 type MetricValues = Record<string, number>
 type PriceValues = Record<string, number | null>
@@ -55,19 +58,23 @@ const props = withDefaults(defineProps<{
   prices: () => ({}),
 })
 
-const oteadorLabels: Record<string, string> = {
-  ec2: 'EC2 running',
-  rds: 'RDS running',
-  autoscaling: 'Auto Scaling Groups',
-  elb: 'ELB',
-  elasticIP: 'Unattached Elastic IP',
-  lambda: 'Lambda functions',
+const metricTranslationKeys: Record<string, string> = {
+  ec2: 'metrics.ec2Running',
+  rds: 'metrics.rdsRunning',
+  autoscaling: 'metrics.autoScalingGroups',
+  elb: 'metrics.elb',
+  elasticIP: 'metrics.unattachedElasticIp',
+  lambda: 'metrics.lambdaFunctions',
+  runInstances: 'metrics.ec2Instances',
+  createDBInstance: 'metrics.rdsInstances',
+  createFunction: 'metrics.lambdaFunctions',
+  createLoadBalancer: 'metrics.loadBalancers',
 }
 
 const displayData = computed(() => {
   if (props.source === 'oteador') {
     return Object.keys(props.metrics).map((storeKey) => {
-      const label = oteadorLabels[storeKey] ?? storeKey
+      const label = metricTranslationKeys[storeKey] ? t(metricTranslationKeys[storeKey]) : storeKey
       const price = props.prices[storeKey]
       return {
         storeKey,
@@ -82,7 +89,7 @@ const displayData = computed(() => {
   return Object.entries(props.metrics).map(([key, value]) => ({
     storeKey: key,
     label: key,
-    displayLabel: key,
+    displayLabel: metricTranslationKeys[key] ? t(metricTranslationKeys[key]) : key,
     value,
     price: null,
   }))

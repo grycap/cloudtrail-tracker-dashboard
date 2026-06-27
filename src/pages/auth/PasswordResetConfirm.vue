@@ -4,12 +4,12 @@
     @submit.prevent="handleConfirm"
   >
     <h1 class="font-semibold text-4xl mb-4">
-      Confirm Reset
+      {{ t('auth.confirmReset') }}
     </h1>
 
     <VaInput
       v-model="username"
-      label="Username"
+      :label="t('common.username')"
       class="mb-4"
       background="textInput"
       :rules="[validators.required]"
@@ -18,7 +18,7 @@
 
     <VaInput
       v-model="code"
-      label="Confirmation Code"
+      :label="t('auth.confirmationCode')"
       class="mb-4"
       background="textInput"
       :rules="[validators.required]"
@@ -31,7 +31,7 @@
     >
       <VaInput
         v-model="password"
-        label="New Password"
+        :label="t('auth.newPassword')"
         class="mb-4"
         :type="isPasswordVisible.value ? 'text' : 'password'"
         background="textInput"
@@ -63,7 +63,7 @@
         :loading="processing"
         @click="handleConfirm"
       >
-        Confirm Password Reset
+        {{ t('auth.confirmPasswordReset') }}
       </VaButton>
     </div>
   </VaForm>
@@ -75,11 +75,13 @@ import { useRouter } from 'vue-router'
 import { useForm, useToast } from 'vuestic-ui'
 import { useAuthStore } from '../../stores/auth'
 import { validators } from '../../services/utils'
+import { useI18n } from 'vue-i18n'
 
 const authStore = useAuthStore()
 const router = useRouter()
 const { init } = useToast()
 const { validate } = useForm('confirmForm')
+const { t } = useI18n()
 
 const username = ref('')
 const code = ref('')
@@ -87,7 +89,7 @@ const password = ref('')
 const error = ref(false)
 const errorMessage = ref('')
 const processing = ref(false)
-const getErrorMessage = (err: unknown) => err instanceof Error ? err.message : 'An error occurred'
+const getErrorMessage = (err: unknown) => err instanceof Error ? err.message : t('common.unknownError')
 
 const handleConfirm = async () => {
   if (!validate()) return
@@ -97,7 +99,7 @@ const handleConfirm = async () => {
 
   try {
     await authStore.confirmResetPassword(username.value, code.value, password.value)
-    init({ message: 'Password reset successful', color: 'success' })
+    init({ message: t('auth.passwordResetSuccess'), color: 'success' })
     router.replace({ name: 'login' })
   } catch (err) {
     error.value = true

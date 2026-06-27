@@ -11,19 +11,19 @@
               v-model="searchQuery"
               class="search-input"
               background="textInput"
-              placeholder="Search..."
+              :placeholder="t('common.searchPlaceholder')"
               clearable
             />
             <slot name="search-extra" />
           </div>
           <label class="per-page-label">
-            Show
+            {{ t('table.show') }}
             <VaSelect
               v-model="perPage"
               :options="[10, 25, 50, 100]"
               class="page-select-inline"
             />
-            entries
+            {{ t('table.entries') }}
           </label>
         </div>
         <div
@@ -103,6 +103,9 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, nextTick, useSlots, ComponentPublicInstance } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 type TableColumn = { key: string; label: string; sortable?: boolean }
 type TableRow = Record<string, unknown>

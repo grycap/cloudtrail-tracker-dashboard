@@ -2,9 +2,15 @@
   <span
     class="loading-spinner"
     role="status"
-    aria-label="Loading"
+    :aria-label="t('common.loading')"
   />
 </template>
+
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+</script>
 
 <style scoped>
 .loading-spinner {

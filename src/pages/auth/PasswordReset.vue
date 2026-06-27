@@ -4,20 +4,20 @@
     @submit.prevent="handleReset"
   >
     <h1 class="font-semibold text-4xl mb-4 text-center">
-      Password Reset
+      {{ t('auth.passwordReset') }}
     </h1>
 
     <p class="text-base mb-6 leading-5 text-center">
-      Enter your username and we'll send you a code to reset your password.
+      {{ t('auth.passwordResetHelp') }}
     </p>
 
     <VaInput
       v-model="username"
-      label="Username"
+      :label="t('common.username')"
       class="mb-4"
       :rules="[validators.required]"
       background="textInput"
-      placeholder="Enter your username"
+      :placeholder="t('auth.enterUsername')"
       @keydown.enter="handleReset"
     />
 
@@ -35,7 +35,7 @@
         :loading="processing"
         @click="handleReset"
       >
-        Recover Password
+        {{ t('auth.recoverPassword') }}
       </VaButton>
     </div>
 
@@ -44,7 +44,7 @@
         :to="{ name: 'login' }"
         class="font-semibold text-primary"
       >
-        Back to Login
+        {{ t('auth.backToLogin') }}
       </RouterLink>
     </div>
   </VaForm>
@@ -56,8 +56,10 @@ import { useRouter } from 'vue-router'
 import { useForm, useToast } from 'vuestic-ui'
 import { useAuthStore } from '../../stores/auth'
 import { validators } from '../../services/utils'
+import { useI18n } from 'vue-i18n'
 
 const authStore = useAuthStore()
+const { t } = useI18n()
 const router = useRouter()
 const { init } = useToast()
 const { validate } = useForm('passwordResetForm')

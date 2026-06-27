@@ -19,7 +19,7 @@ Object.entries(fileNameToLocaleModuleDict)
 
 export default createI18n({
   legacy: false,
-  locale: 'gb',
+  locale: localStorage.getItem('locale') === 'es' ? 'es' : 'gb',
   fallbackLocale: 'gb',
   messages,
 })

@@ -1,11 +1,10 @@
 <template>
   <div>
     <h1 class="font-semibold text-4xl mb-4">
-      Check the email
+      {{ t('auth.checkEmail') }}
     </h1>
     <p class="text-base mb-4 leading-5">
-      Password reset instructions have been sent to your email. Check your inbox, including the spam folder if needed.
-      For assistance, <span class="va-link">contact support</span>.
+      {{ t('auth.checkEmailHelp') }}
     </p>
 
     <div class="flex justify-center mt-4">
@@ -13,10 +12,14 @@
         :to="{ name: 'login' }"
         class="w-full"
       >
-        Back to login
+        {{ t('auth.backToLogin') }}
       </VaButton>
     </div>
   </div>
 </template>
 
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+</script>

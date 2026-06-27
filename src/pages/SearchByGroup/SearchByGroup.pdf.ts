@@ -165,7 +165,17 @@ const buildCompletionTimeline = (rows: StudentProgress[], subjects: string[], co
   }
 }
 
-const buildProgressChartData = (rows: StudentProgress[]) => {
+type PdfTranslations = {
+  title: string
+  grade: string
+  progressLabel: string
+  progressByLab: string
+  timeProgression: string
+  unknownStudent: string
+  reportFileSuffix: string
+}
+
+const buildProgressChartData = (rows: StudentProgress[], translations: PdfTranslations) => {
   const labels = Array.from(new Set(rows.map((row) => row.subject)))
   const progressMap = new Map(rows.map((row) => [row.subject, row.progress]))
   const data = labels.map((label) => Number((progressMap.get(label) ?? 0).toFixed(2)))
@@ -174,7 +184,7 @@ const buildProgressChartData = (rows: StudentProgress[]) => {
     labels,
     datasets: [
       {
-        label: 'Progress (%)',
+        label: translations.progressLabel,
         data,
         backgroundColor: data.map((value) => (
           value >= 80 ? 'rgba(80, 160, 105, 0.86)' : value > 40 ? 'rgba(225, 169, 70, 0.86)' : 'rgba(210, 92, 92, 0.86)'
@@ -253,8 +263,9 @@ const drawHeader = (
   courseLabel: string,
   studentName: string,
   mark: string,
+  translations: PdfTranslations,
 ) => {
-  page.drawText('Student progress report', {
+  page.drawText(translations.title, {
     x: PAGE_MARGIN,
     y: PAGE_HEIGHT - 42,
     size: 16,
@@ -270,7 +281,7 @@ const drawHeader = (
     color: rgb(0.25, 0.25, 0.25),
   })
 
-  const gradeText = `Grade: ${mark}/10`
+  const gradeText = `${translations.grade}: ${mark}/10`
   page.drawText(gradeText, {
     x: PAGE_WIDTH - PAGE_MARGIN - boldFont.widthOfTextAtSize(gradeText, 12),
     y: PAGE_HEIGHT - 66,
@@ -291,13 +302,18 @@ const drawSectionTitle = (page: PDFPage, font: PDFFont, text: string, y: number)
 }
 
 
-const buildPdfForStudent = async (courseLabel: string, studentRows: StudentProgress[], subjects: string[]): Promise<Uint8Array> => {
+const buildPdfForStudent = async (
+  courseLabel: string,
+  studentRows: StudentProgress[],
+  subjects: string[],
+  translations: PdfTranslations,
+): Promise<Uint8Array> => {
   const pdfDoc = await PDFDocument.create()
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica)
   const boldFont = await pdfDoc.embedFont(StandardFonts.HelveticaBold)
-  const studentName = studentRows[0]?.studentName ?? 'Unknown'
+  const studentName = studentRows[0]?.studentName ?? translations.unknownStudent
 
-  const barImageBytes = await createChartImage('bar', buildProgressChartData(studentRows), {
+  const barImageBytes = await createChartImage('bar', buildProgressChartData(studentRows, translations), {
     layout: { padding: { top: 22, right: 12, bottom: 4, left: 4 } },
     scales: baseScales,
     datasets: {
@@ -382,8 +398,8 @@ const buildPdfForStudent = async (courseLabel: string, studentRows: StudentProgr
   const progressBySubject = Object.fromEntries(studentRows.map((r) => [r.subject, r.progress]))
   const mark = subjects.length ? calculateFinalGrade(subjects, progressBySubject).toFixed(1) : '0.0'
 
-  drawHeader(page, font, boldFont, courseLabel, studentName, mark)
-  drawSectionTitle(page, font, 'Progress by lab', PAGE_HEIGHT - 98)
+  drawHeader(page, font, boldFont, courseLabel, studentName, mark, translations)
+  drawSectionTitle(page, font, translations.progressByLab, PAGE_HEIGHT - 98)
   page.drawImage(barImage, {
     x: PAGE_MARGIN,
     y: PAGE_HEIGHT - 330,
@@ -391,7 +407,7 @@ const buildPdfForStudent = async (courseLabel: string, studentRows: StudentProgr
     height: PDF_CHART_HEIGHT,
   })
 
-  drawSectionTitle(page, font, 'Time progression', PAGE_HEIGHT - 366)
+  drawSectionTitle(page, font, translations.timeProgression, PAGE_HEIGHT - 366)
   page.drawImage(lineImage, {
     x: PAGE_MARGIN,
     y: PAGE_HEIGHT - 600,
@@ -408,6 +424,7 @@ export async function downloadStudentProgressReports(
   subjects: string[],
   from: number,
   to: number,
+  translations: PdfTranslations,
 ) {
   const groupedRows = rows.reduce<Record<string, StudentProgress[]>>((acc, row) => {
     if (!acc[row.studentName]) acc[row.studentName] = []
@@ -420,13 +437,16 @@ export async function downloadStudentProgressReports(
   if (!students.length) return
 
   const pdfsByStudent = await Promise.all(
-    students.map(async (studentName) => [studentName, await buildPdfForStudent(courseLabel, groupedRows[studentName], subjects)] as const),
+    students.map(async (studentName) => [
+      studentName,
+      await buildPdfForStudent(courseLabel, groupedRows[studentName], subjects, translations),
+    ] as const),
   )
 
   if (pdfsByStudent.length > 1) {
     const zip = new JSZip()
     for (const [studentName, pdfBytes] of pdfsByStudent) {
-      zip.file(`${courseLabel}-${studentName}-reporte.pdf`, pdfBytes)
+      zip.file(`${courseLabel}-${studentName}-${translations.reportFileSuffix}.pdf`, pdfBytes)
     }
 
     const blob = await zip.generateAsync({ type: 'blob' })
@@ -436,5 +456,5 @@ export async function downloadStudentProgressReports(
 
   const [studentName, pdfBytes] = pdfsByStudent[0]
   const blob = new Blob([pdfBytes as unknown as Uint8Array<ArrayBuffer>], { type: 'application/pdf' })
-  saveAs(blob, `${courseLabel}-${studentName}-reporte.pdf`)
+  saveAs(blob, `${courseLabel}-${studentName}-${translations.reportFileSuffix}.pdf`)
 }

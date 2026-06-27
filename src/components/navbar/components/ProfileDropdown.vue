@@ -2,71 +2,94 @@
   <div class="profile-dropdown-wrapper">
     <VaDropdown
       v-model="isShown"
-      :offset="[9, 0]"
+      :offset="[8, 0]"
       :close-on-content-click="false"
-      class="profile-dropdown"
       stick-to-edges
     >
       <template #anchor>
         <VaButton
           preset="secondary"
           color="textPrimary"
+          :aria-label="t('preferences.open')"
+          class="profile-dropdown__trigger"
         >
-          <span class="profile-dropdown__anchor min-w-max">
-            <slot />
+          <span class="profile-dropdown__identity">
             <VaAvatar
               :size="32"
               color="info"
               src="/student.png"
               style="background-color: var(--va-warning);"
             />
+            <span class="profile-dropdown__username">{{ username }}</span>
+            <VaIcon
+              name="mso-keyboard_arrow_down"
+              size="18px"
+              class="profile-dropdown__chevron"
+              :class="{ 'profile-dropdown__chevron--open': isShown }"
+            />
           </span>
         </VaButton>
       </template>
-      <VaDropdownContent
-        class="profile-dropdown__content px-0 py-4"
-        :style="{ '--hover-color': hoverColor }"
-      >
-        <VaList
-          v-for="group in options"
-          :key="group.name"
-        >
-          <VaListItem
-            v-for="item in group.list"
-            :key="item.name"
-            class="menu-item px-4 text-base cursor-pointer h-8"
-            @click="handleItemClick(item)"
-          >
-            <VaIcon
-              :name="item.icon"
-              class="pr-1"
-              color="secondary"
-            />
-            {{ t(`user.${item.name}`) }}
-          </VaListItem>
-        </VaList>
-        <div class="theme-switch px-4 mt-2">
+
+      <VaDropdownContent class="profile-dropdown__content">
+        <section class="profile-dropdown__section">
+          <span class="profile-dropdown__label">{{ t('preferences.language') }}</span>
+          <div class="profile-dropdown__language-options">
+            <VaButton
+              v-for="option in languageOptions"
+              :key="option.value"
+              size="small"
+              :preset="locale === option.value ? 'primary' : 'secondary'"
+              :color="locale === option.value ? 'primary' : 'textPrimary'"
+              @click="setLocale(option.value)"
+            >
+              {{ option.label }}
+            </VaButton>
+          </div>
+        </section>
+
+        <section class="profile-dropdown__section profile-dropdown__theme-row">
+          <span>
+            <span class="profile-dropdown__label">{{ t('preferences.appearance') }}</span>
+            <span class="profile-dropdown__value">
+              {{ isDarkTheme ? t('buttonSelect.dark') : t('buttonSelect.light') }}
+            </span>
+          </span>
           <VaSwitch
             v-model="isDarkTheme"
             size="small"
             color="primary"
+            :aria-label="themeButtonLabel"
           />
-          <span class="theme-switch__label">{{ isDarkTheme ? t('buttonSelect.dark') : t('buttonSelect.light') }}</span>
-        </div>
+        </section>
+
+        <section class="profile-dropdown__section">
+          <VaButton
+            preset="secondary"
+            color="danger"
+            icon="mso-logout"
+            :loading="isLoggingOut"
+            class="profile-dropdown__logout"
+            @click="logout"
+          >
+            {{ t('user.logout') }}
+          </VaButton>
+        </section>
       </VaDropdownContent>
     </VaDropdown>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useColors } from 'vuestic-ui'
+import { storeToRefs } from 'pinia'
 import { useAuthStore } from '../../../stores/auth'
-const { colors, setHSLAColor, applyPreset, currentPresetName } = useColors()
-const hoverColor = computed(() => setHSLAColor(colors.focus, { a: 0.1 }))
+const { applyPreset, currentPresetName } = useColors()
 const THEME_STORAGE_KEY = 'theme-preset'
+const LOCALE_STORAGE_KEY = 'locale'
 
 const isDarkTheme = computed({
   get: () => currentPresetName.value === 'dark',
@@ -75,43 +98,39 @@ const isDarkTheme = computed({
   },
 })
 
-const { t } = useI18n()
-const router = useRouter()
+const { t, locale } = useI18n()
 const authStore = useAuthStore()
-type ProfileListItem = {
-  name: string
-  to?: string
-  href?: string
-  icon: string
-}
-
-type ProfileOptions = {
-  name: string
-  separator: boolean
-  list: ProfileListItem[]
-}
-
-withDefaults(
-  defineProps<{
-    options?: ProfileOptions[]
-  }>(),
-  {
-    options: () => [
-      {
-        name: '',
-        separator: false,
-        list: [
-          {
-            name: 'logout',
-            to: 'login',
-            icon: 'mso-logout',
-          },
-        ],
-      },
-    ],
-  },
-)
+const router = useRouter()
+const { username } = storeToRefs(authStore)
 const isShown = ref(false)
+const isLoggingOut = ref(false)
+const languageOptions = [
+  { value: 'es', label: 'Español' },
+  { value: 'gb', label: 'English' },
+] as const
+const themeButtonLabel = computed(() =>
+  isDarkTheme.value ? t('buttonSelect.switchToLight') : t('buttonSelect.switchToDark'),
+)
+
+const setLocale = (value: 'es' | 'gb') => {
+  locale.value = value
+  localStorage.setItem(LOCALE_STORAGE_KEY, value)
+}
+
+const logout = async () => {
+  if (isLoggingOut.value) return
+
+  isLoggingOut.value = true
+  try {
+    await authStore.logout()
+  } catch (error) {
+    console.error('Error signing out:', error)
+  } finally {
+    isLoggingOut.value = false
+    isShown.value = false
+    await router.push({ name: 'login' })
+  }
+}
 
 onMounted(() => {
   const savedTheme = localStorage.getItem(THEME_STORAGE_KEY)
@@ -130,61 +149,89 @@ watch(currentPresetName, (preset) => {
     localStorage.setItem(THEME_STORAGE_KEY, preset)
   }
 })
-
-const handleItemClick = async (item: ProfileListItem) => {
-  if (item.name === 'logout') {
-    try {
-      await authStore.logout()
-      router.push({ name: 'login' })
-    } catch (error) {
-      console.error('Error signing out:', error)
-    }
-  } else if (item.to) {
-    router.push({ name: item.to })
-  } else if (item.href) {
-    window.open(item.href, '_blank')
-  }
-
-  isShown.value = false
-}
-
-// const resolveLinkAttribute = (item: ProfileListItem) => {
-//   return item.to ? { to: { name: item.to } } : item.href ? { href: item.href, target: '_blank' } : {}
-// }
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 .profile-dropdown {
-  cursor: pointer;
+  &__trigger {
+    border-radius: 999px;
+  }
 
-  &__content {
-    width: 15rem;
-    max-width: calc(100vw - 1rem);
-    overflow-x: hidden;
+  &__username {
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
-    .menu-item {
-      display: flex !important;
-      align-items: center !important;
-      flex-direction: row !important;
-      white-space: nowrap;
+  &__identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
 
-      &:hover {
-        background: var(--hover-color);
-      }
+  &__chevron {
+    transition: transform 160ms ease;
+
+    &--open {
+      transform: rotate(180deg);
     }
   }
 
-  &__anchor {
-    display: inline-block;
+  &__content {
+    width: 16rem;
+    max-width: calc(100vw - 1rem);
+    padding: 0.75rem;
+  }
+
+  &__section {
+    padding: 0.5rem;
+
+    & + & {
+      border-top: 1px solid var(--va-background-border);
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+    }
+  }
+
+  &__label {
+    display: block;
+    color: var(--va-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  &__value {
+    display: block;
+    font-size: 0.875rem;
+  }
+
+  &__language-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  &__theme-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .profile-dropdown__label {
+      margin-bottom: 0.125rem;
+    }
+  }
+
+  &__logout {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  @media screen and (max-width: 640px) {
+    &__username {
+      display: none;
+    }
   }
 }
-
-.theme-switch {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-
 </style>

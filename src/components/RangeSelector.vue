@@ -5,7 +5,7 @@
   >
     <div class="range-inputs">
       <div class="filter-field course-field">
-        <label for="course">Course</label>
+        <label for="course">{{ t('common.course') }}</label>
         <VaSelect
           id="course"
           v-model="selectedCourse"
@@ -20,13 +20,13 @@
         v-if="authStore.isProfessor"
         class="filter-field search-field"
       >
-        <label for="user-search">Usernames</label>
+        <label for="user-search">{{ t('filters.usernames') }}</label>
         <div class="dropdown-wrapper user-list-search">
           <div ref="inputWrapperEl">
             <VaInput
               id="user-search"
               v-model="searchQuery"
-              placeholder="Search users"
+              :placeholder="t('filters.searchUsers')"
               background="textInput"
               clearable
               @focus="isDropdownOpen = true"
@@ -103,7 +103,7 @@
                 v-if="filteredUsers.length === 0"
                 class="user-empty"
               >
-                Sin resultados para "{{ searchQuery }}"
+                {{ t('filters.noResults', { query: searchQuery }) }}
               </div>
             </div>
 
@@ -113,13 +113,13 @@
                 :disabled="selectedUsernames.length === 0"
                 @click="clearAll"
               >
-                Limpiar selección
+                {{ t('filters.clearSelection') }}
               </button>
               <button
                 class="action-btn"
                 @click="selectAll"
               >
-                Seleccionar todos
+                {{ t('filters.selectAll') }}
               </button>
             </div>
           </div>
@@ -129,7 +129,7 @@
               v-if="selectedUsernames.length > 0"
               class="user-list-count"
             >
-              {{ selectedUsernamesLabel }} seleccionado{{ selectedUsernames.length !== 1 ? 's' : '' }}
+              {{ t('filters.selected', { users: selectedUsernamesLabel, count: selectedUsernames.length }) }}
             </span>
           </div>
         </div>
@@ -148,7 +148,7 @@
         :disabled="!selectedCourse || !hasValidSelection"
         @click="applyFilter"
       >
-        Search
+        {{ t('common.search') }}
       </VaButton>
     </div>
   </div>
@@ -160,9 +160,11 @@ import { useAuthStore } from '../stores/auth'
 import { useAwsStore } from '../stores/aws'
 import { useAcademicYear } from '../composables/useAcademicYear'
 import DateFilter from './DateFilter.vue'
+import { useI18n } from 'vue-i18n'
 
 const authStore = useAuthStore()
 const awsStore  = useAwsStore()
+const { t } = useI18n()
 
 const props = defineProps<{ courses: string[] }>()
 
