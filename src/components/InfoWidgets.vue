@@ -8,7 +8,7 @@
       :class="{ 'card-zero': item.value === 0 }"
     >
       <VaCardContent :class="['card-content-compact', { 'card-clickable': item.value > 0 }]">
-        <!-- Contenedor del Icono -->
+        <!-- Icon container -->
         <div
           class="icon-container"
           :class="item.storeKey"
@@ -19,14 +19,14 @@
           />
         </div>
 
-        <!-- Textos (Título arriba, Valor abajo) -->
+        <!-- Text content: title above, value below -->
         <div class="text-container">
           <div class="stats-label">
             {{ item.displayLabel ?? item.key }}
           </div>
           <div class="value-row">
             <span class="stats-number">{{ item.value }}</span>
-            <!-- En InfoWidgets.vue, localiza la sección de stats-price -->
+            <!-- Price statistics section -->
             <span
               v-if="item.price !== null && !isNaN(Number(item.price))"
               class="stats-price"
@@ -76,7 +76,7 @@ const displayData = computed(() => {
         storeKey,
         label,
         displayLabel: label,
-        value: Number(metrics[storeKey] ?? 0), // Forzar número
+        value: Number(metrics[storeKey] ?? 0), // Ensure a numeric value.
         price: (prices[storeKey] != null && !isNaN(Number(prices[storeKey]))) ? Number(prices[storeKey]) : null,
       };
     });

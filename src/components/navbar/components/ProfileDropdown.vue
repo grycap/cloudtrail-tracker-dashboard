@@ -137,7 +137,7 @@ const handleItemClick = async (item: ProfileListItem) => {
       await authStore.logout()
       router.push({ name: 'login' })
     } catch (error) {
-      console.error('Error al cerrar sesión:', error)
+      console.error('Error signing out:', error)
     }
   } else if (item.to) {
     router.push({ name: item.to })

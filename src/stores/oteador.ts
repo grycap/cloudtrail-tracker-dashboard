@@ -34,7 +34,7 @@ type OteadorSummary = Record<string, SummarySection | undefined>
 
 const toResourceItems = (data: unknown): AwsResourceItem[] => Array.isArray(data) ? data as AwsResourceItem[] : []
 
-// ─── Columnas por servicio ────────────────────────────────────────────────────
+// ─── Columns by service ───────────────────────────────────────────────────────
 
 const SERVICE_COLUMNS: Record<ServiceOption, { key: string; label: string; sortable?: boolean }[]> = {
   'EC2 instances': [
@@ -92,7 +92,7 @@ const ENDPOINT_MAP: Record<ServiceOption, string> = {
   'Lambda Functions':       'Lambda',
 }
 
-// Mapa inverso: serviceKey interno → ServiceOption de UI
+// Reverse map from internal service key to the UI service option.
 const SERVICE_KEY_TO_OPTION: Record<string, ServiceOption> = {
   ec2:        'EC2 instances',
   rds:        'RDS instances',
@@ -102,10 +102,9 @@ const SERVICE_KEY_TO_OPTION: Record<string, ServiceOption> = {
   lambda:     'Lambda Functions',
 }
 
-// ─── Conversión código región → nombre largo para Pricing API ─────────────────
-// La AWS Pricing API exige el nombre largo ("US East (N. Virginia)") como filtro
-// de location. El backend puede enviar el código corto ("us-east-1") o el nombre
-// largo directamente.
+// ─── Region code to Pricing API location conversion ───────────────────────────
+// The AWS Pricing API requires the full location name ("US East (N. Virginia)").
+// The backend may return either a short region code or the full location name.
 
 const REGION_TO_LOCATION: Record<string, string> = {
   'us-east-1':      'US East (N. Virginia)',
@@ -127,9 +126,8 @@ const REGION_TO_LOCATION: Record<string, string> = {
 }
 
 /**
- * Convierte el campo 'Region name' del backend al nombre largo que requiere
- * la Pricing API. Si ya es el nombre largo (contiene paréntesis), lo devuelve
- * tal cual. Si es un código corto (ej. "us-east-1"), lo convierte.
+ * Convert the backend's 'Region name' field to the full name required by the
+ * Pricing API. Full names are returned unchanged; short codes are mapped.
  */
 function toLocationDescription(regionName: string): string {
   if (!regionName) return ''
@@ -146,7 +144,7 @@ function isRunningEc2(item: AwsResourceItem): boolean {
   return String(state ?? '').toLowerCase() === 'running'
 }
 
-// ─── Normalización de items S3 (el backend devuelve strings) ──────────────────
+// ─── Normalize S3 items returned as strings by the backend ────────────────────
 function normalizeS3Items(items: Array<AwsResourceItem | string>): AwsResourceItem[] {
   return items.map((item): AwsResourceItem => (typeof item === 'string' ? { Name: item } : item))
 }
@@ -263,7 +261,7 @@ async function getV3Credentials() {
     const session = await fetchAuthSession()
     const token   = session.tokens?.idToken?.toString()
     if (!token) {
-      console.warn('[Oteador] No se encontró idToken en la sesión de Amplify')
+      console.warn('[Oteador] No idToken found in the Amplify session')
       return undefined
     }
     const region         = amplifyConfig.Auth.Cognito.region
@@ -278,7 +276,7 @@ async function getV3Credentials() {
     })
     return cachedCredentialsProvider
   } catch (e) {
-    console.error('[Oteador] Error obteniendo credenciales:', e)
+    console.error('[Oteador] Error fetching credentials:', e)
     return undefined
   }
 }
@@ -287,7 +285,7 @@ export function clearCredentialCache() {
   cachedCredentialsProvider = null
 }
 
-// ─── Helper: extrae precio OnDemand USD de un item de PriceList ───────────────
+// ─── Extract the USD on-demand price from a PriceList item ────────────────────
 
 interface PricingDimension {
   beginRange?: string
@@ -313,7 +311,7 @@ function extractOnDemandPrice(priceListItem: unknown): number {
     if (typeof raw !== 'string') return 0
 
     let parsed = JSON.parse(raw) as PricingListItem | string
-    // Doble parseo: el SDK v3 a veces devuelve el objeto como un string escapado
+    // The v3 SDK may return the object as an escaped JSON string.
     if (typeof parsed === 'string') parsed = JSON.parse(parsed) as PricingListItem
 
     const terms = parsed?.terms?.OnDemand || parsed?.Terms?.OnDemand
@@ -322,21 +320,19 @@ function extractOnDemandPrice(priceListItem: unknown): number {
     const firstOffer = Object.values(terms)[0]
     if (!firstOffer?.priceDimensions) return 0
 
-    // Buscamos el Tier 1 (beginRange: "0") para evitar precios de volumen (Tier 2/3)
+    // Use tier 1 to avoid applying volume pricing from higher tiers.
     const dimensions = Object.values(firstOffer.priceDimensions)
     const tier1      = dimensions.find(d => d.beginRange === '0') || dimensions[0]
 
     const priceStr = tier1?.pricePerUnit?.USD || tier1?.pricePerUnit?.usd || '0'
     return Number(priceStr)
   } catch (error) {
-    console.error('[Oteador] Error crítico en extracción:', error)
+    console.error('[Oteador] Error extracting on-demand price:', error)
     return 0
   }
 }
 
-// ─── Helper: reintento con backoff para errores 504 ──────────────────────────
-// Reintenta la función hasta maxRetries veces si recibe un 504 (timeout Lambda).
-// Espera delayMs * intento antes de cada reintento.
+// ─── Retry 504 responses with incremental backoff ─────────────────────────────
 
 async function withRetry<T>(
   fn: () => Promise<T>,
@@ -355,12 +351,12 @@ async function withRetry<T>(
       const status = response.status ?? errorRecord.status
       const is504  = status === 504 || message.includes('504')
       if (!is504 || attempt === maxRetries) throw error
-      console.warn(`[Oteador] 504 en región (intento ${attempt}/${maxRetries}), reintentando...`)
+      console.warn(`[Oteador] Regional request returned 504 (attempt ${attempt}/${maxRetries}); retrying...`)
       await new Promise(resolve => setTimeout(resolve, delayMs * attempt))
     }
   }
-  // Punto inalcanzable, pero TypeScript lo requiere
-  throw new Error('[Oteador] withRetry: maxRetries agotados')
+  // Unreachable in practice, but required for TypeScript's control-flow analysis.
+  throw new Error('[Oteador] withRetry: retry limit exhausted')
 }
 
 // ─── Store ────────────────────────────────────────────────────────────────────
@@ -371,7 +367,7 @@ export const useOteadorStore = defineStore('oteador', {
     selectedRegion:      'us-east-1',
     availableRegions:    ['us-east-1'],
     items:               [] as AwsResourceItem[],
-    widgetServiceFilter: '' as string,     // servicio activo por click en widget ('ec2','rds'…)
+    widgetServiceFilter: '' as string,     // Service selected through a widget click.
     globalMetrics: {
       ec2: 0, rds: 0, autoscaling: 0, elb: 0, elasticIP: 0, lambda: 0,
     } as Record<string, number>,
@@ -433,7 +429,7 @@ export const useOteadorStore = defineStore('oteador', {
       }
       const credentials = await getV3Credentials()
       if (!credentials) {
-        console.warn('[Oteador] fetchRegions: sin credenciales, usando fallback')
+        console.warn('[Oteador] fetchRegions: credentials unavailable; using fallback regions')
         this.availableRegions = FALLBACK_REGIONS
         return
       }
@@ -457,7 +453,7 @@ export const useOteadorStore = defineStore('oteador', {
     async calculatePrices(summary: OteadorSummary) {
       const credentials = await getV3Credentials()
       if (!credentials) {
-        console.warn('[Oteador] calculatePrices: sin credenciales, precios quedan en 0')
+        console.warn('[Oteador] calculatePrices: credentials unavailable; prices remain zero')
         return
       }
 
@@ -551,7 +547,7 @@ export const useOteadorStore = defineStore('oteador', {
         { location: string; type?: string; count: number }
       >
 
-      // Enriquecemos los grupos con el campo 'type' que groupByTypeAndLocation no almacena
+      // Add the type field, which groupByTypeAndLocation intentionally omits.
       for (const inst of (summary.elb?.info ?? [])) {
         const type = String(inst['Type'] || '')
         const location = toLocationDescription(String(inst['Region name'] || '')).trim()
@@ -624,7 +620,7 @@ export const useOteadorStore = defineStore('oteador', {
         }
       }
 
-      // Acumular resultados
+      // Accumulate pricing results.
       const results = await Promise.allSettled(promises)
       results.forEach(res => {
         if (res.status === 'fulfilled') {
@@ -638,8 +634,7 @@ export const useOteadorStore = defineStore('oteador', {
     },
 
     // ── fetchGlobalData ────────────────────────────────────────────────────
-    // Carga solo la región seleccionada. Actualiza widgets (métricas + precios)
-    // y refresca la tabla del servicio activo.
+    // Load the selected region, update widgets, and refresh the active service table.
 
     async fetchGlobalData(options: { refreshPrices?: boolean; showLoading?: boolean } = {}) {
       const { refreshPrices = true, showLoading = true } = options
@@ -649,9 +644,8 @@ export const useOteadorStore = defineStore('oteador', {
           api.oteadorClient.get(`services/region/${this.selectedRegion}`)
         )
 
-        // El backend puede devolver null para regiones sin recursos — usar || 0
-        // para convertir tanto null como undefined a 0 (a diferencia de ??)
-        // El backend devuelve { ec2: { number, info[] }, ..., lamb: { number, info[] } }
+        // The backend may return null for regions without resources. Use || to
+        // normalize both null and undefined to zero.
         this.globalMetrics = {
           ec2:         Number(summary?.ec2?.number         || 0),
           rds:         Number(summary?.rds?.number         || 0),
@@ -673,14 +667,13 @@ export const useOteadorStore = defineStore('oteador', {
     },
 
     // ── fetchTableData ─────────────────────────────────────────────────────
-    // Carga solo los items de la región seleccionada para la tabla.
-    // Se llama al cambiar de región o servicio.
+    // Load table items for the selected region when the region or service changes.
 
     async fetchTableData(options: { showLoading?: boolean } = {}) {
       const { showLoading = true } = options
       if (showLoading) this.setLoadingService(true)
       try {
-        this.setWidgetServiceFilter('')  // resetear modo widget al cambiar región/servicio
+        this.setWidgetServiceFilter('')  // Reset widget mode after changing region or service.
         const endpoint         = ENDPOINT_MAP[this.selectedService]
         const { data: detail } = await withRetry(() =>
           api.oteadorClient.get(`services/${endpoint}/region/${this.selectedRegion}`)
@@ -697,8 +690,7 @@ export const useOteadorStore = defineStore('oteador', {
     },
 
     // ── fetchAllRegionItems ────────────────────────────────────────────────
-    // Al hacer click en un widget, carga los items de ESE servicio en
-    // la región seleccionada y los muestra en la tabla.
+    // Load the clicked widget's service for the selected region and display it.
 
     async fetchAllRegionItems(serviceKey: string) {
       const service = SERVICE_KEY_TO_OPTION[serviceKey]
