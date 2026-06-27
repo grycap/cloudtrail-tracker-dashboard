@@ -35,7 +35,7 @@
   "searchByGroup": {
     "title": "Buscar por Grupo",
     "usersInRange": "Usuarios en rango:",
-    "averagePracticesResolved": "Promedio de practicas resueltas",
+    "averageLabsResolved": "Promedio de practicas resueltas",
     "user": "Usuario:",
     "grade": "Nota:",
     "heatmapTitle": "Heatmap de Progreso por Usuario",
@@ -49,7 +49,7 @@
     "goodProgress": "✅ Buen progreso",
     "needsAttention": "🚨 Necesita atencion",
     "reviewNeeded": "⚠️ Revisar",
-    "practiceColumn": "Práctica",
+    "labColumn": "Práctica",
     "userColumn": "Usuario",
     "stateColumn": "Estado",
     "timestampColumn": "Marca de tiempo",

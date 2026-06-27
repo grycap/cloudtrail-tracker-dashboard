@@ -36,7 +36,7 @@ const props = defineProps({
   },
   xAxis: {
     type: String,
-    default: 'Laboratory practices',
+    default: 'Labs',
   },
   yAxis: {
     type: String,

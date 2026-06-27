@@ -24,7 +24,7 @@ export const calculateFinalGrade = (subjects: string[], values: Record<string, n
   }, 0) / subjects.length / 10
 }
 
-export const formatPracticeRows = (rows: StudentProgress[]) =>
+export const formatLabRows = (rows: StudentProgress[]) =>
   rows.map(({ subject, studentName, progress, events }) => {
     // ISO strings are lexicographically comparable — no Date conversion needed
     const lastEvent = events.reduce<string>(
@@ -33,7 +33,7 @@ export const formatPracticeRows = (rows: StudentProgress[]) =>
     )
 
     return {
-      practiceName: subject,
+      labName: subject,
       user: studentName,
       completionPercent: Number(progress.toFixed(2)),
       completionPercentLabel: `${progress.toFixed(2)}%`,

@@ -383,7 +383,7 @@ const buildPdfForStudent = async (courseLabel: string, studentRows: StudentProgr
   const mark = subjects.length ? calculateFinalGrade(subjects, progressBySubject).toFixed(1) : '0.0'
 
   drawHeader(page, font, boldFont, courseLabel, studentName, mark)
-  drawSectionTitle(page, font, 'Progress by practice', PAGE_HEIGHT - 98)
+  drawSectionTitle(page, font, 'Progress by lab', PAGE_HEIGHT - 98)
   page.drawImage(barImage, {
     x: PAGE_MARGIN,
     y: PAGE_HEIGHT - 330,

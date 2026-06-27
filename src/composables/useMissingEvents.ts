@@ -10,7 +10,7 @@ interface StudentProgressRow {
 }
 
 export interface MissingEventRow {
-  practice: string
+  lab: string
   eventName: string
   missing: number
   eventLink?: string
@@ -63,7 +63,7 @@ export function useMissingEvents(
             const linkConfig = resolveEventLink(ename)
 
             rows.push({
-              practice: subject,
+              lab: subject,
               eventName: ename,
               missing: required - available,
               eventLink: linkConfig.url,
@@ -73,7 +73,7 @@ export function useMissingEvents(
       }
     }
 
-    return rows.sort((a, b) => a.practice.localeCompare(b.practice) || b.missing - a.missing)
+    return rows.sort((a, b) => a.lab.localeCompare(b.lab) || b.missing - a.missing)
   })
 
   return { missingEventsRows }
