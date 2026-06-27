@@ -22,11 +22,17 @@ export async function downloadCourseChartReport({
   courseLabel,
   studentName,
   gradeLabel,
+  translations,
 }: {
   canvas: HTMLCanvasElement
   courseLabel: string
   studentName: string
   gradeLabel: string
+  translations: {
+    title: string
+    grade: string
+    fileSuffix: string
+  }
 }) {
   const pdfDoc = await PDFDocument.create()
   const font = await pdfDoc.embedFont(StandardFonts.Helvetica)
@@ -34,7 +40,7 @@ export async function downloadCourseChartReport({
   const chartImage = await pdfDoc.embedPng(await canvasToBytes(canvas))
   const page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT])
 
-  page.drawText('Course progress report', {
+  page.drawText(translations.title, {
     x: MARGIN,
     y: PAGE_HEIGHT - 42,
     size: 16,
@@ -50,8 +56,9 @@ export async function downloadCourseChartReport({
     color: rgb(0.25, 0.25, 0.25),
   })
 
-  page.drawText(`Grade: ${gradeLabel}`, {
-    x: PAGE_WIDTH - MARGIN - boldFont.widthOfTextAtSize(`Grade: ${gradeLabel}`, 12),
+  const gradeText = `${translations.grade}: ${gradeLabel}`
+  page.drawText(gradeText, {
+    x: PAGE_WIDTH - MARGIN - boldFont.widthOfTextAtSize(gradeText, 12),
     y: PAGE_HEIGHT - 66,
     size: 12,
     font: boldFont,
@@ -69,5 +76,5 @@ export async function downloadCourseChartReport({
 
   const pdfBytes = await pdfDoc.save()
   const blob = new Blob([pdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' })
-  saveAs(blob, `${courseLabel}-${studentName}-chart.pdf`)
+  saveAs(blob, `${courseLabel}-${studentName}-${translations.fileSuffix}.pdf`)
 }

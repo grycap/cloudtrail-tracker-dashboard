@@ -263,6 +263,11 @@ const handlePdfExport = async () => {
       courseLabel: selectedCourseLabel.value,
       studentName: user_name.value,
       gradeLabel: studentFinalGradeLabel.value,
+      translations: {
+        title: t('pdf.courseReportTitle'),
+        grade: t('common.grade'),
+        fileSuffix: t('pdf.chartFileSuffix'),
+      },
     })
   } catch (error) {
     console.error('Error generating course chart PDF:', error)

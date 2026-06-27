@@ -528,6 +528,15 @@ const handlePdfExport = async () => {
       courseSubjects.value,
       selectedStudentsFrom.value,
       selectedStudentsTo.value,
+      {
+        title: t('pdf.studentReportTitle'),
+        grade: t('common.grade'),
+        progressLabel: t('common.progressPercent'),
+        progressByLab: t('pdf.progressByLab'),
+        timeProgression: t('pdf.timeProgression'),
+        unknownStudent: t('pdf.unknownStudent'),
+        reportFileSuffix: t('pdf.reportFileSuffix'),
+      },
     )
   } catch (error) {
     console.error('Error generating PDF report:', error)
