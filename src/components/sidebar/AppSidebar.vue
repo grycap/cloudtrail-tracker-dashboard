@@ -21,25 +21,27 @@
       </RouterLink>
     </div>
 
-    <VaSidebarItem
-      v-for="route in routes"
-      :key="route.name"
-      class="sidebar-item-wrapper"
-    >
-      <VaSidebarItemContent
-        class="sidebar-item"
-        :class="{ active: isActive(route) }"
-        @click="navigate(route)"
+    <div class="sidebar-navigation">
+      <VaSidebarItem
+        v-for="route in routes"
+        :key="route.name"
+        class="sidebar-item-wrapper"
       >
-        <VaIcon
-          v-if="iconFor(route)"
-          :name="iconFor(route)"
-          class="mr-2"
-          size="20px"
-        />
-        <span>{{ formatName(route.name) }}</span>
-      </VaSidebarItemContent>
-    </VaSidebarItem>
+        <VaSidebarItemContent
+          class="sidebar-item"
+          :class="{ active: isActive(route) }"
+          @click="navigate(route)"
+        >
+          <VaIcon
+            v-if="iconFor(route)"
+            :name="iconFor(route)"
+            class="mr-2"
+            size="20px"
+          />
+          <span>{{ formatName(route.name) }}</span>
+        </VaSidebarItemContent>
+      </VaSidebarItem>
+    </div>
   </VaSidebar>
 </template>
 
@@ -58,7 +60,7 @@ defineEmits(['toggle'])
 
 const sidebarWidth = computed(() => {
   if (props.minimized) return '0px'
-  return props.mobile ? '100vw' : '250px'
+  return props.mobile ? '100vw' : '220px'
 })
 
 const authStore = useAuthStore()
@@ -87,9 +89,11 @@ const formatName = (name) => name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toU
 /* ── Sidebar base ──────────────────────────────────────────────────────────── */
 
 .app-sidebar {
-  min-height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
   background: linear-gradient(182deg, var(--va-background-card-secondary) 70%, var(--va-background-primary) 80%);
   border-right: none;
+  overflow: hidden;
 }
 
 .sidebar-hidden {
@@ -104,6 +108,8 @@ const formatName = (name) => name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toU
   padding: 0;
   display: flex;
   flex-direction: column;
+  height: 100%;
+  min-height: 0;
 }
 
 :deep(.va-sidebar-item) {
@@ -115,8 +121,9 @@ const formatName = (name) => name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toU
 /* ── Items ─────────────────────────────────────────────────────────────────── */
 
 .sidebar-item {
-  padding: 12px 20px;
-  margin-left: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  margin-left: 10px;
   font-size: 0.85rem;
   display: flex;
   align-items: center;
@@ -142,7 +149,11 @@ const formatName = (name) => name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toU
   z-index: 10;
 }
 
-
+.sidebar-navigation {
+  min-height: 0;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
 
 /* ── Logo ──────────────────────────────────────────────────────────────────── */
 
@@ -171,7 +182,7 @@ const formatName = (name) => name.replace(/-/g, ' ').replace(/\b\w/g, l => l.toU
 .app-sidebar--mobile {
   position: fixed;
   inset: 0;
-  height: 100vh;
+  height: 100dvh;
   width: 100vw;
   min-width: 100vw;
   max-width: 100vw;
