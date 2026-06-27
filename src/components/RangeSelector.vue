@@ -177,11 +177,7 @@ const emit = defineEmits<{
 
 const { calculateRange } = useAcademicYear()
 
-
 const selectedCourse    = ref('')
-const selectedDateRange = ref<{ start: Date; end: Date } | null>(calculateRange())
-
-
 const localRange = ref(calculateRange())
 const localDateFilterEnabled = ref(true)
 

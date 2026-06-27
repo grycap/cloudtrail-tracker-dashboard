@@ -102,11 +102,6 @@ withDefaults(
         separator: false,
         list: [
           {
-            name: 'change-password',
-            to: 'change-password',
-            icon: 'mso-password',
-          },
-          {
             name: 'logout',
             to: 'login',
             icon: 'mso-logout',
