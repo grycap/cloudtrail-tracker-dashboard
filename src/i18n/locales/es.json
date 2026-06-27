@@ -91,7 +91,8 @@
   },
   "table": {
     "show": "Mostrar",
-    "entries": "entradas"
+    "entries": "entradas",
+    "all": "Todas"
   },
   "filters": {
     "dates": "Fechas",

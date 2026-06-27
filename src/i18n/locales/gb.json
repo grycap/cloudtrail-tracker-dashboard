@@ -93,7 +93,8 @@
   },
   "table": {
     "show": "Show",
-    "entries": "entries"
+    "entries": "entries",
+    "all": "All"
   },
   "filters": {
     "dates": "Dates",

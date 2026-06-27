@@ -20,7 +20,9 @@
             {{ t('table.show') }}
             <VaSelect
               v-model="perPage"
-              :options="[10, 25, 50, 100]"
+              :options="perPageOptions"
+              text-by="label"
+              value-by="value"
               class="page-select-inline"
             />
             {{ t('table.entries') }}
@@ -28,7 +30,7 @@
         </div>
         <div
           class="table-body"
-          :style="{ minHeight: `${perPage * 45 + 50}px` }"
+          :style="{ minHeight: `${visibleRowCount * 45 + 50}px` }"
         >
           <VaDataTable
             v-model:sort-by="sortBy"
@@ -37,7 +39,7 @@
             :columns="props.columns"
             :loading="props.loading"
             :disable-client-side-sorting="false"
-            :per-page="perPage"
+            :per-page="effectivePerPage"
             :current-page="currentPage"
             hoverable
             striped
@@ -109,6 +111,7 @@ const { t } = useI18n()
 
 type TableColumn = { key: string; label: string; sortable?: boolean }
 type TableRow = Record<string, unknown>
+type PageSize = number | 'all'
 
 const props = withDefaults(defineProps<{
   items: object[]
@@ -132,8 +135,13 @@ const tableCard = ref<ComponentPublicInstance | null>(null)
 
 const sortingOrder = ref<'asc' | 'desc' | null>(null)
 const sortBy = ref('')
-const perPage = ref(10)
+const perPage = ref<PageSize>(10)
 const currentPage = ref(1)
+
+const perPageOptions = computed(() => [
+  ...[10, 25, 50, 100].map((value) => ({ label: String(value), value })),
+  { label: t('table.all'), value: 'all' as const },
+])
 
 const searchQuery = computed({
   get: () => props.filter,
@@ -161,8 +169,19 @@ const filteredItems = computed(() => {
   )
 })
 
+const effectivePerPage = computed(() =>
+  perPage.value === 'all' ? Math.max(filteredItems.value.length, 1) : perPage.value,
+)
+
+const visibleRowCount = computed(() =>
+  Math.min(
+    Math.max(filteredItems.value.length - (currentPage.value - 1) * effectivePerPage.value, 0),
+    effectivePerPage.value,
+  ),
+)
+
 const pages = computed(() => {
-  const count = Math.ceil(filteredItems.value.length / perPage.value)
+  const count = Math.ceil(filteredItems.value.length / effectivePerPage.value)
   return count > 0 ? count : 1
 })
 
