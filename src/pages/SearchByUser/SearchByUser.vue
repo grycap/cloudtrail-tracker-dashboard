@@ -17,7 +17,7 @@
         <InfoWidgets :metrics="awsStore.metrics" />
       </div>
 
-      <VaCard class="page-card p-2 sm:p-4 overflow-visible">
+      <VaCard class="page-card user-search-card p-2 sm:p-4 overflow-visible">
         <div class="search-controls mb-6">
           <div class="user-select-fixed">
             <UserSearchSelector
