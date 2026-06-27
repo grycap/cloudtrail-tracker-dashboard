@@ -1,7 +1,7 @@
 <template>
   <div
     ref="container"
-    class="relative z-[90] inline-flex items-center gap-3 min-h-10"
+    class="date-filter relative z-[90] min-h-10"
   >
     <VaCheckbox
       v-model="showInput"
@@ -10,13 +10,13 @@
       class="whitespace-nowrap date-checkbox flex-none"
     />
     <div
-      class="w-72 flex-none overflow-hidden flex items-center transition-opacity duration-300 ease-in-out"
-      :class="showInput ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'"
+      v-if="showInput"
+      class="date-filter__input"
     >
       <VaInput
         v-model="appliedText"
         placeholder="DD/MM/YYYY - DD/MM/YYYY"
-        class="w-72 shrink-0 interactive-field"
+        class="interactive-field"
         background="textInput"
         color="primary"
         @click="open = true"
@@ -35,19 +35,19 @@
       <div
         v-if="open && showInput"
         ref="popup"
-        class="fixed p-4 bg-[var(--va-background-date)] border rounded shadow-xl z-[10000] flex flex-col max-w-[calc(100vw-2rem)] overflow-x-auto"
+        class="date-filter__popup fixed p-4 bg-[var(--va-background-date)] border rounded shadow-xl z-[10000] flex flex-col"
         :style="popupStyle"
       >
-        <div class="flex gap-4 min-w-max">
+        <div class="date-filter__calendars flex gap-4">
           <VaDatePicker v-bind="pickerPropsLeft" />
           <VaDatePicker
             v-bind="pickerPropsRight"
-            class="w-64 hidden md:block"
+            class="date-filter__second-calendar w-64"
           />
         </div>
-        <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-200">
-          <span class="text-xs font-mono text-gray-500">{{ inputText }}</span>
-          <div class="flex gap-2">
+        <div class="date-filter__footer flex items-center justify-between mt-4 pt-4 border-t border-gray-200">
+          <span class="date-filter__summary text-xs font-mono text-gray-500">{{ inputText }}</span>
+          <div class="date-filter__actions flex gap-2">
             <VaButton
               preset="secondary"
               size="small"
@@ -277,6 +277,68 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.date-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.date-filter__input,
+.date-filter__input :deep(.va-input-wrapper) {
+  width: 100%;
+  min-width: 0;
+}
+
+.date-filter__input {
+  flex: 1 1 14rem;
+}
+
+.date-filter__popup {
+  width: min(34rem, calc(100vw - 1rem));
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+}
+
+.date-filter__calendars {
+  min-width: 0;
+}
+
+.date-filter__actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.date-filter__summary {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .date-filter__popup {
+    padding: 0.75rem;
+  }
+
+  .date-filter__calendars {
+    justify-content: center;
+  }
+
+  .date-filter__second-calendar {
+    display: none;
+  }
+
+  .date-filter__footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .date-filter__actions {
+    justify-content: flex-start;
+  }
+}
+
 :deep(.date-checkbox .va-checkbox__square) {
   background-color: #ffffff;
   border: 1px solid rgb(15, 23, 42);

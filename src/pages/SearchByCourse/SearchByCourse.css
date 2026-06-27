@@ -1,8 +1,32 @@
+.search-course-filters {
+  container-type: inline-size;
+}
+
 .search-course-filters-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(130px, 1fr));
   gap: 0.7rem 0.9rem;
   align-items: end;
+}
+
+@container (max-width: 850px) {
+  .search-course-filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-date-filter {
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 560px) {
+  .search-course-filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .course-date-filter {
+    grid-column: auto;
+  }
 }
 
 .course-field {
@@ -54,10 +78,6 @@
 
 
 @media (max-width: 768px) {
-  .search-course-filters-grid {
-    grid-template-columns: 1fr;
-  }
-
   .search-course-actions {
     margin-top: 1rem;
   }

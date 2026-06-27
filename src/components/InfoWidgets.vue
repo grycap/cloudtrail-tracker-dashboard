@@ -124,7 +124,7 @@ const getServiceIcon = (serviceKey: string) => {
 
 .compact-metric-card {
   flex: 0 1 calc(25% - 1rem); 
-  min-width: 250px; 
+  min-width: min(250px, 100%);
   border-radius: 8px; 
   transition: all 0.3s ease;
 }

@@ -31,6 +31,7 @@
           <DateFilter
             v-model="selectedDateRange"
             v-model:enabled="dateFilterEnabled"
+            class="course-date-filter"
           />
         </div>
 
