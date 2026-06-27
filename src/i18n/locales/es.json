@@ -7,7 +7,6 @@
     "reset_password": "Restablecer contraseña",
     "change-password": "Cambiar contraseña",
     "keepSignedIn": "Mantener mi sesión iniciada en este dispositivo",
-    "forgotPassword": "¿Has olvidado la contraseña?",
     "loginError": "Error al iniciar sesión: {error}",
     "passwordReset": "Restablecer contraseña",
     "passwordResetHelp": "Introduce tu nombre de usuario y te enviaremos un código para restablecer la contraseña.",

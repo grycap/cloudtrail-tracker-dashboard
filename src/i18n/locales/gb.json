@@ -7,7 +7,6 @@
     "reset_password": "Reset password",
     "change-password": "Change password",
     "keepSignedIn": "Keep me signed in on this device",
-    "forgotPassword": "Forgot password?",
     "loginError": "Login failed: {error}",
     "passwordReset": "Password reset",
     "passwordResetHelp": "Enter your username and we'll send you a code to reset your password.",
