@@ -6,11 +6,11 @@ import api from '../services/api'
 import { resolveEventLink } from '../services/eventLinks'
 import {
   calculateAwsMetrics,
-  formatLocalDate,
   getDashboardDateRange,
   normalizeAwsEvents,
   toRawEvents,
 } from '../services/awsEvents'
+import { EXAMPLE_DATE_RANGE } from '../services/exampleDateRange'
 import { calculateStudentProgress } from '../services/studentProgress'
 
 export const useAwsStore = defineStore('aws', {
@@ -82,7 +82,7 @@ export const useAwsStore = defineStore('aws', {
       this.selectedRange = range
 
       try {
-        const { start, end } = getDashboardDateRange(range)
+        const { start, end } = getDashboardDateRange()
 
         const eventsRes = await api.client.get('/scan', { params: { from: start, to: end } })
         const rawEvents = toRawEvents(eventsRes.data)
@@ -124,14 +124,17 @@ export const useAwsStore = defineStore('aws', {
         }
       }
     },
-    async fetchUserDashboardData(username: string, start: string, end: string) {
+    async fetchUserDashboardData(username: string) {
       this.loading = true
       try {
+        const fromDate = EXAMPLE_DATE_RANGE.start
+        const toDate = EXAMPLE_DATE_RANGE.end
+
         const [runRes, dbRes, funcRes, lbRes] = await Promise.all([
-          api.client.get(`/users/${username}`, { params: { from: start, to: end, eventName: 'RunInstances' } }),
-          api.client.get(`/users/${username}`, { params: { from: start, to: end, eventName: 'CreateDBInstance' } }),
-          api.client.get(`/users/${username}`, { params: { from: start, to: end, eventName: 'CreateFunction' } }),
-          api.client.get(`/users/${username}`, { params: { from: start, to: end, eventName: 'CreateLoadBalancer' } }),
+          api.client.get(`/users/${username}`, { params: { from: fromDate, to: toDate, eventName: 'RunInstances' } }),
+          api.client.get(`/users/${username}`, { params: { from: fromDate, to: toDate, eventName: 'CreateDBInstance' } }),
+          api.client.get(`/users/${username}`, { params: { from: fromDate, to: toDate, eventName: 'CreateFunction' } }),
+          api.client.get(`/users/${username}`, { params: { from: fromDate, to: toDate, eventName: 'CreateLoadBalancer' } }),
         ])
 
         this.metrics = {
@@ -142,7 +145,7 @@ export const useAwsStore = defineStore('aws', {
         }
 
         const eventsRes = await api.client.get(`/users/${username}`, {
-          params: { from: start, to: end },
+          params: { from: fromDate, to: toDate },
         })
         this.events = normalizeAwsEvents(toRawEvents(eventsRes.data), 'time-first')
       } catch (error) {
@@ -151,11 +154,11 @@ export const useAwsStore = defineStore('aws', {
         this.loading = false
       }
     },
-    async fetchStudentProgressForUsers(usernames: string[], subjects: string[], startDate?: string, endDate?: string) {
+    async fetchStudentProgressForUsers(usernames: string[], subjects: string[]) {
       this.loading = true
       try {
-        const toDate = endDate || formatLocalDate(new Date())
-        const fromDate = startDate || formatLocalDate(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000))
+        const fromDate = EXAMPLE_DATE_RANGE.start
+        const toDate = EXAMPLE_DATE_RANGE.end
 
         const referDataBySubject = (REFERDATA.REFERDATA || {}) as Record<string, Record<string, number>>
         const normalizedSubjectsSet = new Set(subjects.filter(Boolean))

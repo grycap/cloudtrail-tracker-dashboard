@@ -5,7 +5,7 @@
   >
     <LoadingSpinner />
   </div>
-  <template v-else-if="awsStore.events && awsStore.events.length > 0">
+  <template v-else>
     <div class="page-shell">
       <h1 class="page-title">
         {{ t('dashboard.title') }}
@@ -100,12 +100,9 @@ const eventColumns = computed(() => [
 ])
 
 const options = computed(() => [
-  { value: 'last hour', label: t('dashboard.lastHour') },
-  { value: 'last six hours', label: t('dashboard.lastSixHours') },
-  { value: 'last day', label: t('dashboard.lastDay') },
-  { value: 'last week', label: t('dashboard.lastWeek') },
+  { value: 'example range', label: t('dashboard.exampleRange') },
 ])
-const timeRange = ref('last hour')
+const timeRange = ref('example range')
 const display = ref(true)
 
 const awsStore = useAwsStore()

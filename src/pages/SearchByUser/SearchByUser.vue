@@ -96,7 +96,6 @@ import { useAwsStore } from '../../stores/aws'
 import { useRoute } from 'vue-router'
 import Chart from '../../components/Chart.vue'
 import Table from '../../components/Table.vue'
-import dayjs from 'dayjs'
 
 const { t } = useI18n()
 const eventColumns = computed(() => [
@@ -116,7 +115,7 @@ const WIDGET_EVENT_MAP: Record<string, string> = {
 const authStore  = useAuthStore()
 const awsStore   = useAwsStore()
 const route      = useRoute()
-const { range, calculateRange } = useAcademicYear()
+const { range } = useAcademicYear()
 const currentUser = authStore.username
 
 const user_name   = ref(currentUser)
@@ -126,18 +125,9 @@ const searchQuery = ref('')
 const eventsTable = ref<InstanceType<typeof Table> | null>(null)
 const dateFilterEnabled = ref(true)
 
-const getDateStrings = () => {
-  const activeRange = dateFilterEnabled.value ? range.value : calculateRange()
-  return {
-    startStr: dayjs(activeRange.start).format('YYYY-MM-DDTHH:mm:ss'),
-    endStr:   dayjs(activeRange.end).format('YYYY-MM-DDTHH:mm:ss'),
-  }
-}
-
 const search = () => {
   appliedUserName.value = user_name.value || currentUser
-  const { startStr, endStr } = getDateStrings()
-  awsStore.fetchUserDashboardData(user_name.value || currentUser, startStr, endStr)
+  awsStore.fetchUserDashboardData(user_name.value || currentUser)
 }
 
 const handleAfterEnter = () => eventsTable.value?.scrollToTable()
@@ -163,8 +153,7 @@ onMounted(async () => {
   user_name.value = authStore.isProfessor && routeUser ? String(routeUser) : currentUser
   appliedUserName.value = user_name.value
 
-  const { startStr, endStr } = getDateStrings()
-  awsStore.fetchUserDashboardData(user_name.value, startStr, endStr)
+  awsStore.fetchUserDashboardData(user_name.value)
 
   if (authStore.isProfessor) {
     await awsStore.getAllUsers()

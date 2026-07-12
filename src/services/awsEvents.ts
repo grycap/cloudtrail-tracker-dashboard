@@ -1,4 +1,5 @@
 import type { AwsEvent, AwsMetrics } from '../stores/interfaces/aws'
+import { EXAMPLE_DATE_RANGE } from './exampleDateRange'
 
 export type RawAwsEvent = AwsEvent & {
   userIdentity_userName?: string
@@ -19,26 +20,10 @@ export const formatLocalDate = (date: Date, includeTime = false): string => {
   return `${datePart}T${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}Z`
 }
 
-export const getDashboardDateRange = (range: string, now = new Date()): { start: string; end: string } => {
-  if (range === 'last hour' || range === 'last six hours') {
-    const startOffsetHours = range === 'last hour' ? 3 : 10
-    const endDate = new Date(now.getTime() - 2 * 60 * 60 * 1000)
-    const startDate = new Date(now.getTime() - startOffsetHours * 60 * 60 * 1000)
-
-    return {
-      start: formatLocalDate(startDate, true),
-      end: formatLocalDate(endDate, true),
-    }
-  }
-
-  const daysToSubtract = range === 'last week' ? 7 : 1
-  const startDate = new Date(now.getTime() - daysToSubtract * 24 * 60 * 60 * 1000)
-
-  return {
-    start: formatLocalDate(startDate),
-    end: formatLocalDate(now),
-  }
-}
+export const getDashboardDateRange = (): { start: string; end: string } => ({
+  start: EXAMPLE_DATE_RANGE.start,
+  end: EXAMPLE_DATE_RANGE.end,
+})
 
 export const calculateAwsMetrics = (events: RawAwsEvent[]): AwsMetrics => {
   const metrics: AwsMetrics = {

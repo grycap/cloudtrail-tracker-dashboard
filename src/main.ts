@@ -11,7 +11,14 @@ import vuesticGlobalConfig from './services/vuestic-ui/global-config'
 import { Amplify } from 'aws-amplify'
 import { amplifyConfig } from './amplifyConfig'
 
-Amplify.configure(amplifyConfig)
+Amplify.configure({
+  Auth: {
+    Cognito: {
+      userPoolId: amplifyConfig.Auth.Cognito.userPoolId,
+      userPoolClientId: amplifyConfig.Auth.Cognito.userPoolClientId,
+    },
+  },
+})
 const app = createApp(App)
 
 app.use(createPinia())

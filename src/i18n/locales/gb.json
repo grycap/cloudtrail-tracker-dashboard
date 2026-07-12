@@ -110,6 +110,7 @@
     "selectTimeRange": "Select time range",
     "servicesUsed": "AWS services used",
     "usersUsedServices": "Students who have used AWS services",
+    "exampleRange": "01/03/2019 - 30/03/2019",
     "lastHour": "Last hour",
     "lastSixHours": "Last six hours",
     "lastDay": "Last day",

@@ -248,7 +248,6 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import dayjs from 'dayjs'
 import LoadingSpinner from '../../components/LoadingSpinner.vue'
-import { useAcademicYear } from '../../composables/useAcademicYear'
 import { useMissingEvents } from '../../composables/useMissingEvents'
 import { courseSubjectsMap, courseOptions } from '../../data/courseSubjectsMap'
 import { useAuthStore } from '../../stores/auth'
@@ -259,6 +258,7 @@ import HeatmapChart from '../../components/HeatmapChart.vue'
 import ProgressBandChart from '../../components/ProgressChart.vue'
 import RangeSelector from '../../components/RangeSelector.vue'
 import Table from '../../components/Table.vue'
+import { EXAMPLE_DATE_RANGE } from '../../services/exampleDateRange'
 import {
   buildAverageProgressChart,
   buildGroupMetrics,
@@ -284,7 +284,6 @@ const authStore = useAuthStore()
 const router = useRouter()
 const { getColor } = useColors()
 const { t } = useI18n()
-const { calculateRange } = useAcademicYear()
 
 
 const labColumns = computed(() => [
@@ -457,14 +456,10 @@ function formatSelectedUsersPreview(usernames: string[]) {
   return `${usernames.slice(0, 3).join(', ')}...`
 }
 
-const getDateStrings = (
-  rangeFromFilter: { start: Date; end: Date } | null, 
-  isEnabled: boolean
-) => {
-  const activeRange = isEnabled && rangeFromFilter ? rangeFromFilter : calculateRange()
+const getDateStrings = () => {
   return {
-    startStr: dayjs(activeRange.start).format('YYYY-MM-DD'),
-    endStr:   dayjs(activeRange.end).format('YYYY-MM-DD'),
+    startStr: EXAMPLE_DATE_RANGE.start,
+    endStr: EXAMPLE_DATE_RANGE.end,
   }
 }
 
@@ -482,7 +477,7 @@ const handleFilterApplied = async (filter: {
   dateFilterEnabled.value = filter.dateFilterEnabled
   currentRange.value = filter.dateRange
 
-  const { startStr, endStr } = getDateStrings(filter.dateRange, filter.dateFilterEnabled)
+  const { startStr, endStr } = getDateStrings()
   const subjects = Array.from(new Set(courseSubjectsMap[filter.course] || []))
 
   selectedDateRange.value = { start: startStr, end: endStr }
@@ -501,7 +496,7 @@ const handleFilterApplied = async (filter: {
   selectedStudentsFrom.value = indices.length ? Math.min(...indices) : 0
   selectedStudentsTo.value = indices.length ? Math.max(...indices) : 0
 
-  await awsStore.fetchStudentProgressForUsers(usernames, subjects, startStr, endStr)
+  await awsStore.fetchStudentProgressForUsers(usernames, subjects)
 }
 
 const scrollToTable = () =>

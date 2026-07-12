@@ -151,6 +151,7 @@ import dayjs from 'dayjs'
 import { REFERDATA } from '../../data/evenprac'
 import { buildSingleStudentFinalGrade } from '../SearchByGroup/SearchByGroup.utils'
 import { useI18n } from 'vue-i18n'
+import { EXAMPLE_DATE_RANGE } from '../../services/exampleDateRange'
 
 type ReferenceDataSet = Record<string, Record<string, number>>
 
@@ -310,14 +311,12 @@ const performSearch = async () => {
   display.value = true
   selectedCourseLabel.value = selectedCourse.value
 
-  const defaultRange = calculateRange()
-  const activeRange = dateFilterEnabled.value ? selectedDateRange.value : null
-  const startDate = dayjs(activeRange?.start ?? defaultRange.start).format('YYYY-MM-DD')
-  const endDate   = dayjs(activeRange?.end   ?? defaultRange.end).format('YYYY-MM-DD')
+  const startDate = EXAMPLE_DATE_RANGE.start
+  const endDate   = EXAMPLE_DATE_RANGE.end
   const subjects  = Array.from(new Set(courseSubjectsMap[selectedCourse.value] || []))
   searchedDateRange.value = { start: startDate, end: endDate }
 
-  await awsStore.fetchStudentProgressForUsers([user_name.value], subjects, startDate, endDate)
+  await awsStore.fetchStudentProgressForUsers([user_name.value], subjects)
 }
 onMounted(async () => {
   if (authStore.isProfessor && awsStore.allUsers.length === 0) await awsStore.getAllUsers()
