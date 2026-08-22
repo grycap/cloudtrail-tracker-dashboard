@@ -11,14 +11,18 @@ include $(ENV_FILE)
 DIST_DIR ?= dist
 CLOUDFRONT_PATHS ?= /*
 
-.PHONY: help check-deploy-config build sync invalidate deploy
+.PHONY: help dev check-deploy-config build sync invalidate deploy
 
 help:
 	@echo "Available targets:"
+	@echo "  dev         Start the local development server"
 	@echo "  build       Build the application for production"
 	@echo "  sync        Synchronize $(DIST_DIR)/ with the S3 bucket"
 	@echo "  invalidate  Invalidate the CloudFront cache"
 	@echo "  deploy      Build, synchronize, and invalidate the cache"
+
+dev:
+	yarn dev
 
 check-deploy-config:
 	@test -n "$(AWS_PROFILE)" || (echo "AWS_PROFILE is missing from $(ENV_FILE)" >&2; exit 1)

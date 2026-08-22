@@ -4,9 +4,7 @@
     class="login-form"
     @submit.prevent="submit"
   >
-    <span class="login-kicker">{{ t('auth.welcomeBack') }}</span>
     <h1>{{ t('auth.login') }}</h1>
-    <p class="login-intro">{{ t('auth.loginHelp') }}</p>
     <VaInput
       v-model="formData.username"
       :rules="[validators.required]"
@@ -103,26 +101,9 @@ const submit = async () => {
   letter-spacing: -0.045em;
 }
 
-.login-kicker {
-  display: block;
-  margin-bottom: 0.75rem;
-  color: #258361;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-.login-intro {
-  margin: 0.8rem 0 2rem;
-  color: #70817c;
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
-
 .login-input {
   display: block;
-  margin-bottom: 1rem;
+  margin-top: 1.5rem;
 }
 
 .login-options {
@@ -140,7 +121,7 @@ const submit = async () => {
   width: 100%;
   min-height: 3rem;
   border-radius: 0.75rem;
-  box-shadow: 0 12px 26px rgba(53, 186, 138, 0.22);
+  box-shadow: none;
 }
 
 :deep(.va-input-wrapper__field) {
