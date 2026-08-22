@@ -1,57 +1,39 @@
 <template>
   <div class="auth-page">
-    <section class="auth-hero" aria-label="CloudTrail-Tracker">
-      <div class="hero-glow hero-glow--top" />
-      <div class="hero-glow hero-glow--bottom" />
-
+    <section class="auth-hero" aria-labelledby="landing-title">
       <div class="hero-brand">
-        <span class="brand-mark">
-          <VaIcon name="mso-cloud" size="22px" />
-        </span>
+        <span class="brand-mark"><VaIcon name="mso-cloud" size="21px" /></span>
         <span>CloudTrail-Tracker</span>
       </div>
 
-      <div class="hero-copy">
-        <span class="hero-kicker">{{ t('landing.kicker') }}</span>
-        <h1>{{ t('landing.title') }}</h1>
-        <p>{{ t('landing.description') }}</p>
-      </div>
-
-      <div class="hero-visual">
-        <div class="visual-orbit" />
-        <img
-          src="/landing.png"
-          class="hero-image"
-          :alt="t('landing.imageAlt')"
-        >
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1 id="landing-title">{{ t('landing.title') }}</h1>
+          <p>{{ t('landing.description') }}</p>
+        </div>
+        <img src="/landing.png" class="hero-image" :alt="t('landing.imageAlt')">
       </div>
     </section>
 
     <main class="auth-panel">
-      <div class="mobile-brand">
-        <span class="brand-mark"><VaIcon name="mso-cloud" size="20px" /></span>
-        <span>CloudTrail-Tracker</span>
+      <div class="panel-header">
+        <div class="mobile-brand">
+          <span class="brand-mark"><VaIcon name="mso-cloud" size="19px" /></span>
+          <span>CloudTrail-Tracker</span>
+        </div>
+        <div class="language-switcher" :aria-label="t('landing.language')">
+          <button type="button" :class="{ active: locale === 'es' }" :aria-pressed="locale === 'es'" @click="setLocale('es')">ES</button>
+          <button type="button" :class="{ active: locale === 'gb' }" :aria-pressed="locale === 'gb'" @click="setLocale('gb')">EN</button>
+        </div>
       </div>
-      <div class="auth-card">
-        <RouterView />
-      </div>
-      <p class="auth-note">{{ t('landing.secureAccess') }}</p>
+
+      <div class="auth-card"><RouterView /></div>
+
       <footer class="auth-footer">
-        <span>© <a
-          href="https://grycap.upv.es/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >GRyCAP-I3M-UPV</a>, Universitat Politècnica de València, Spain.</span>
-        <span class="footer-separator" aria-hidden="true">·</span>
-        <a
-          class="project-link"
-          href="https://www.grycap.upv.es/cloudtrail-tracker/index.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="CloudTrail-Tracker website"
-          title="CloudTrail-Tracker website"
-        >
-          <VaIcon name="mso-open_in_new" size="14px" aria-hidden="true" />
+        <span>© GRyCAP-I3M-UPV · Universitat Politècnica de València</span>
+        <a href="https://www.grycap.upv.es/cloudtrail-tracker/index.html" target="_blank" rel="noopener noreferrer">
+          {{ t('landing.projectWebsite') }}
+          <VaIcon name="mso-open_in_new" size="13px" aria-hidden="true" />
         </a>
       </footer>
     </main>
@@ -61,171 +43,158 @@
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
+
+const setLocale = (nextLocale: 'es' | 'gb') => {
+  locale.value = nextLocale
+  localStorage.setItem('locale', nextLocale)
+}
 </script>
 
 <style scoped>
 .auth-page {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(430px, 0.82fr);
-  background: #f5f8f7;
+  grid-template-columns: minmax(0, 1.1fr) minmax(400px, 0.9fr);
+  background: #f7f9f8;
   color: #14251f;
 }
 
 .auth-hero {
-  position: relative;
   min-height: 100vh;
-  padding: clamp(2rem, 4vw, 4.5rem);
-  overflow: hidden;
+  padding: clamp(2rem, 4vw, 4rem);
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(circle at 82% 18%, rgba(65, 209, 155, 0.16), transparent 24rem),
-    linear-gradient(145deg, #071b17 0%, #0c2e25 58%, #103d30 100%);
+  overflow: hidden;
+  background: #0b2d24;
   color: #fff;
-}
-
-.hero-glow {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(2px);
-  pointer-events: none;
-}
-
-.hero-glow--top {
-  width: 22rem;
-  height: 22rem;
-  top: -13rem;
-  right: -5rem;
-  border: 1px solid rgba(100, 235, 184, 0.22);
-  box-shadow: 0 0 0 4rem rgba(65, 209, 155, 0.025), 0 0 0 8rem rgba(65, 209, 155, 0.02);
-}
-
-.hero-glow--bottom {
-  width: 16rem;
-  height: 16rem;
-  bottom: -10rem;
-  left: -7rem;
-  background: rgba(53, 186, 138, 0.08);
 }
 
 .hero-brand,
 .mobile-brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   font-size: 1rem;
   font-weight: 750;
   letter-spacing: -0.01em;
 }
 
 .brand-mark {
-  width: 2.4rem;
-  height: 2.4rem;
+  width: 2.35rem;
+  height: 2.35rem;
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 0.75rem;
+  border-radius: 0.65rem;
   color: #08251c;
-  background: #55d5a6;
-  box-shadow: 0 8px 24px rgba(53, 186, 138, 0.18);
+  background: #62d2a6;
+}
+
+.hero-content {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(17rem, 0.85fr) minmax(18rem, 1.15fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
 }
 
 .hero-copy {
   position: relative;
-  z-index: 2;
-  max-width: 42rem;
-  margin-top: clamp(3rem, 8vh, 6.5rem);
-}
-
-.hero-kicker {
-  display: inline-block;
-  margin-bottom: 1.1rem;
-  color: #75dfb8;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  z-index: 1;
+  max-width: 31rem;
 }
 
 .hero-copy h1 {
-  max-width: 38rem;
   margin: 0;
-  font-size: clamp(2.65rem, 5vw, 5rem);
-  font-weight: 780;
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+  font-size: clamp(2.4rem, 4vw, 4.25rem);
+  font-weight: 760;
+  line-height: 1.02;
+  letter-spacing: -0.05em;
 }
 
 .hero-copy p {
-  max-width: 35rem;
-  margin: 1.5rem 0 0;
-  color: rgba(229, 247, 240, 0.7);
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  line-height: 1.65;
-}
-
-.hero-visual {
-  position: relative;
-  flex: 1;
-  min-height: 20rem;
-  margin-top: 1rem;
+  max-width: 29rem;
+  margin: 1.25rem 0 0;
+  color: rgba(235, 248, 243, 0.74);
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
 }
 
 .hero-image {
-  position: absolute;
-  z-index: 1;
-  right: -2%;
-  bottom: -8%;
-  width: min(58%, 32rem);
-  max-height: 54vh;
+  width: min(100%, 29rem);
+  max-height: 72vh;
+  justify-self: center;
   object-fit: contain;
-  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, 0.34));
-}
-
-.visual-orbit {
-  position: absolute;
-  right: 3%;
-  bottom: 4%;
-  width: min(52%, 29rem);
-  aspect-ratio: 1;
-  border: 1px solid rgba(116, 224, 184, 0.12);
-  border-radius: 50%;
-  box-shadow: 0 0 0 4rem rgba(80, 215, 166, 0.02), 0 0 0 8rem rgba(80, 215, 166, 0.015);
 }
 
 .auth-panel {
   position: relative;
+  min-height: 100vh;
+  padding: clamp(2rem, 5vw, 4.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(2rem, 5vw, 5rem);
-  background:
-    radial-gradient(circle at 50% 15%, rgba(53, 186, 138, 0.09), transparent 22rem),
-    #f6f9f8;
+  background: #f7f9f8;
 }
 
-.auth-card {
-  width: 100%;
-  max-width: 28rem;
-  padding: clamp(2rem, 4vw, 3rem);
-  border: 1px solid rgba(12, 54, 42, 0.08);
-  border-radius: 1.5rem;
-  background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 26px 70px rgba(19, 68, 53, 0.11);
+.panel-header {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .mobile-brand {
   display: none;
-  margin-bottom: 2rem;
 }
 
-.auth-note {
-  margin: 1.5rem 0 0;
-  color: #7a8d87;
-  font-size: 0.75rem;
+.language-switcher {
+  display: inline-flex;
+  padding: 0.2rem;
+  border: 1px solid #dbe4e0;
+  border-radius: 0.65rem;
+  background: #fff;
+}
+
+.language-switcher button {
+  min-width: 2.5rem;
+  min-height: 2rem;
+  border: 0;
+  border-radius: 0.45rem;
+  color: #6d7d77;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.language-switcher button.active {
+  color: #123f31;
+  background: #e2f4ed;
+}
+
+.language-switcher button:focus-visible,
+.auth-footer a:focus-visible {
+  outline: 2px solid #258361;
+  outline-offset: 2px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 27rem;
+  padding: clamp(2rem, 4vw, 2.75rem);
+  border: 1px solid #e0e7e4;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(19, 68, 53, 0.07);
 }
 
 .auth-footer {
@@ -236,31 +205,39 @@ const { t } = useI18n()
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.25rem 0.45rem;
-  color: #84938e;
+  gap: 0.35rem 0.8rem;
+  color: #7a8984;
   font-size: 0.7rem;
   line-height: 1.5;
   text-align: center;
 }
 
 .auth-footer a {
-  color: #4f7568;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.project-link {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
+  color: #386d5c;
+  text-decoration: none;
 }
 
-.auth-footer a:hover,
-.auth-footer a:focus-visible {
-  color: var(--va-primary);
+.auth-footer a:hover {
+  color: #174f3d;
+  text-decoration: underline;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1180px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    align-content: center;
+  }
+
+  .hero-image {
+    width: min(70%, 22rem);
+    max-height: 43vh;
+  }
+}
+
+@media (max-width: 900px) {
   .auth-page {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -270,8 +247,11 @@ const { t } = useI18n()
   }
 
   .auth-panel {
-    min-height: 100vh;
-    padding: 2rem 1.25rem 5.5rem;
+    padding: 6rem 1.25rem 5.5rem;
+  }
+
+  .panel-header {
+    justify-content: space-between;
   }
 
   .mobile-brand {
@@ -282,7 +262,10 @@ const { t } = useI18n()
 @media (max-width: 480px) {
   .auth-card {
     padding: 1.75rem 1.35rem;
-    border-radius: 1.2rem;
+  }
+
+  .mobile-brand {
+    font-size: 0.9rem;
   }
 }
 </style>

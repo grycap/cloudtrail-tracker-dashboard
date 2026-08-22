@@ -29,11 +29,11 @@
     "passwordResetSuccess": "Contraseña restablecida correctamente"
   },
   "landing": {
-    "kicker": "Analítica de aprendizaje en AWS",
-    "title": "Convierte la actividad cloud en progreso de aprendizaje.",
-    "description": "Explora la actividad del alumnado, los hitos de las prácticas y la evolución del curso desde un único panel.",
-    "imageAlt": "Panel de CloudTrail-Tracker en varios dispositivos",
-    "secureAccess": "Acceso seguro a tu panel de aprendizaje"
+    "title": "Sigue tu progreso en las prácticas de AWS",
+    "description": "Consulta tu actividad, las prácticas completadas y lo que te queda por hacer.",
+    "imageAlt": "Ilustración del seguimiento de actividad en AWS",
+    "language": "Idioma",
+    "projectWebsite": "Web"
   },
   "menu": {
     "auth": "Autenticación",

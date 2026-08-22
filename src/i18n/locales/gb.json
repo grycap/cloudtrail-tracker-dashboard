@@ -29,11 +29,11 @@
     "passwordResetSuccess": "Password reset successfully"
   },
   "landing": {
-    "kicker": "AWS learning analytics",
-    "title": "Turn cloud activity into learning progress.",
-    "description": "Explore student activity, lab milestones, and course insights from one focused dashboard.",
-    "imageAlt": "CloudTrail-Tracker dashboard across multiple devices",
-    "secureAccess": "Secure access to your learning dashboard"
+    "title": "Track your progress in the AWS labs",
+    "description": "Review your activity, completed milestones, and what you still need to do.",
+    "imageAlt": "Illustration of AWS activity tracking",
+    "language": "Language",
+    "projectWebsite": "Web"
   },
   "menu": {
     "auth": "Auth",
