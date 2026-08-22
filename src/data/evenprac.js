@@ -142,6 +142,11 @@ export const REFERDATA = {
     PL_EMR: {
       RunJobFlow: 1,
     },
+    PL_PCLUSTER: {
+      CreateKeyPair: 1,
+      CreateStack: 1,
+      DeleteStack: 1,
+    },
     PL_LAMBDA_SQS: {
       //AddPermission20150331v2: 1,
       CreateFunction20150331: 1,
@@ -393,6 +398,11 @@ export const REFERDATA = {
 
     PL_EMR: {
       RunJobFlow: 1,
+    },
+    PL_PCLUSTER: {
+      CreateKeyPair: 1,
+      CreateStack: 1,
+      DeleteStack: 1,
     },
 
     PL_LAMBDA_SQS: {
@@ -648,6 +658,11 @@ export const REFERDATA = {
     },
     PL_EMR: {
       RunJobFlow: 0,
+    },
+    PL_PCLUSTER: {
+      CreateKeyPair: 0,
+      CreateStack: 0,
+      DeleteStack: 0,
     },
     PL_LAMBDA_SQS: {
       //AddPermission20150331v2: 0,
